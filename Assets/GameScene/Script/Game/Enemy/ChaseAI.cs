@@ -82,6 +82,7 @@ public class ChaseAI : MonoBehaviour
             {
                 SetAgent(false);
                 GetComponent<AttackAIBase>()?.EnemyAttack();
+                _enemy._isAttack[0] = false;
             }
         }
 

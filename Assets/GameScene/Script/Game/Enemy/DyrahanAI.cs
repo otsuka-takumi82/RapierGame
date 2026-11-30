@@ -9,7 +9,7 @@ public class DyrahanAI : AttackAIBase
     public override async UniTask EnemyAttack()
     {
         //await UniTask.WaitUntil(() => _enemy._isAttack[0], cancellationToken: _cts.Token);
-        _enemy._isAttack[0] = false;
+        Debug.Log("hol");
         if (_attackState != AttackState.Stay)
         {
             if (_attackState == AttackState.Attack1)
@@ -27,25 +27,24 @@ public class DyrahanAI : AttackAIBase
             await UniTask.WaitForSeconds(1, cancellationToken: _cts.Token);
             _enemy._isAttack[1] = false;
             EnemyAttack().Forget();
+        }
+        else
+        {
+            _enemy._isAttack[1] = true;
+            await UniTask.WaitForSeconds(3, cancellationToken: _cts.Token);
+            _attackState = AttackState.Attack1;
+            _enemy._isAttack[1] = false;
             _enemy._isAttack[0] = true;
         }
     }
     //アニメーションで呼ばれる攻撃のメソッド
     public override void Attack()
     {
-        if (_enemy._isAttack[0])
-        {
-            //var ct = this.GetCancellationTokenOnDestroy();
-            AttackCol(_cts.Token, 0).Forget();
-        }
+        AttackCol(_cts.Token, 0).Forget();
     }
     public void AttackOne()
     {
-        if (_enemy._isAttack[0])
-        {
-            //var ct = this.GetCancellationTokenOnDestroy();
-            AttackCol(_cts.Token, 1).Forget();
-        }
+        AttackCol(_cts.Token, 1).Forget();
     }
     public void AttackTwo()
     {
