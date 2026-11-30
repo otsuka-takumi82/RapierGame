@@ -5,16 +5,13 @@ using Cysharp.Threading.Tasks;
 
 public class AttackAI : AttackAIBase
 {
-    public override async UniTask EnemyAttack(CancellationToken ct)
+    public override async UniTask EnemyAttack()
     {
-        while (true)
-        {
-            await UniTask.WaitUntil(() => _enemy._isAttack[0], cancellationToken: ct);
+            //await UniTask.WaitUntil(() => _enemy._isAttack[0], cancellationToken: ct);
             _attackEvents[0].Invoke();
             _enemy._isAttack[1] = true;
-            await UniTask.WaitForSeconds(2f, cancellationToken: ct);
+            await UniTask.WaitForSeconds(2f, cancellationToken: _cts.Token);
             _enemy._isAttack[1] = false;
-        }
     }
     public override void Attack()
     {

@@ -1,35 +1,33 @@
 using Cysharp.Threading.Tasks;
 using System.Threading;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class DyrahanAI : AttackAIBase
 {
-    public float _attackNum;
     //攻撃の頻度
-    public override async UniTask EnemyAttack(CancellationToken ct)
+    public override async UniTask EnemyAttack()
     {
-        while (true)
+        //await UniTask.WaitUntil(() => _enemy._isAttack[0], cancellationToken: _cts.Token);
+        _enemy._isAttack[0] = false;
+        if (_attackState != AttackState.Stay)
         {
-            await UniTask.WaitUntil(() => _enemy._isAttack[0], cancellationToken: ct);
-            if(_attackNum == 0)
+            if (_attackState == AttackState.Attack1)
             {
                 _attackEvents[0].Invoke();
+                _attackState = AttackState.Attack2;
             }
-            else if( _attackNum == 1)
+            else if (_attackState == AttackState.Attack2)
             {
                 _attackEvents[1].Invoke();
+                _attackState = AttackState.Stay;
             }
-            if( _attackNum >= 1)
-            {
-                _attackNum = 0;
-            }
-            else
-            {
-                _attackNum++;
-            }
+
             _enemy._isAttack[1] = true;
-            await UniTask.WaitForSeconds(1, cancellationToken: ct);
+            await UniTask.WaitForSeconds(1, cancellationToken: _cts.Token);
             _enemy._isAttack[1] = false;
+            EnemyAttack().Forget();
+            _enemy._isAttack[0] = true;
         }
     }
     //アニメーションで呼ばれる攻撃のメソッド

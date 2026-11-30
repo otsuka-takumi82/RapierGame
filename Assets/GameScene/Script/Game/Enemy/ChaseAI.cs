@@ -70,14 +70,19 @@ public class ChaseAI : MonoBehaviour
         if (distance >= _distance)
         {
             //範囲外
-            _enemy._isAttack[0] = false;
+            //_enemy._isAttack[0] = false;
+            _enemy._isAttack[0] = true;
             SetAgent(true);
         }
         else
         {
             //範囲内
-            _enemy._isAttack[0] = true;
-            SetAgent(false);
+            //_enemy._isAttack[0] = true;
+            if( _enemy._isAttack[0])
+            {
+                SetAgent(false);
+                GetComponent<AttackAIBase>()?.EnemyAttack();
+            }
         }
 
         if (!_enemy._isAttack[1])
