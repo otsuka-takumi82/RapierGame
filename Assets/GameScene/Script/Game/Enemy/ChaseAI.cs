@@ -71,7 +71,6 @@ public class ChaseAI : MonoBehaviour
         {
             //範囲外
             //_enemy._isAttack[0] = false;
-            _enemy._isAttack[0] = true;
             SetAgent(true);
         }
         else

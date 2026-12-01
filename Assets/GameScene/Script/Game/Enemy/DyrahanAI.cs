@@ -30,8 +30,11 @@ public class DyrahanAI : AttackAIBase
         }
         else
         {
+            StayAI sty = GetComponent<StayAI>();
             _enemy._isAttack[1] = true;
+            sty.enabled = true;
             await UniTask.WaitForSeconds(3, cancellationToken: _cts.Token);
+            sty.enabled = false;
             _attackState = AttackState.Attack1;
             _enemy._isAttack[1] = false;
             _enemy._isAttack[0] = true;
