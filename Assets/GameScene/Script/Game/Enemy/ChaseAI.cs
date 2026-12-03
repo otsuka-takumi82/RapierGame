@@ -51,11 +51,13 @@ public class ChaseAI : MonoBehaviour
         if (distance >= _distance)
         {
             //範囲外
+            _enemy._chaseState = Enemy.ChaseState.Apart;
             _enemy._isAttack[0] = false;
         }
         else
         {
             //範囲内
+            _enemy._chaseState = Enemy.ChaseState.CanAttack;
             _enemy._isAttack[0] = true;
         }
         if (!_enemy._isAttack[1])

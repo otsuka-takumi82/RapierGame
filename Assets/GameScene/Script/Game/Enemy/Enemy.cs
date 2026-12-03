@@ -5,6 +5,26 @@ using UniRx;
 
 public class Enemy : MonoBehaviour, IHelthSystem
 {
+    #region
+    public enum AttackState
+    {
+        None,
+        Attack1,
+        Stay,
+        Attack2,
+        Attack3,
+        Attack4,
+        Attack5,
+    　　Rush
+    }
+    public enum ChaseState
+    {
+        None,
+        CanAttack,
+        Apart
+
+    }
+    #endregion 敵が攻撃時なにするか
     [SerializeField, Header("最大HP")] public float _maxHp;
     public float _currentHp;
     [SerializeField, Header("ダメージ")] public float[] _damage;
@@ -13,6 +33,8 @@ public class Enemy : MonoBehaviour, IHelthSystem
     [SerializeField, Header("弱点場所")] public Transform[] _weakPosition;
     Animator _anim;
     [SerializeField, Header("敵HP ")] public Image _enemyHp;
+    public AttackState _attackState = AttackState.Attack1;
+    public ChaseState _chaseState = ChaseState.None;
     UIView _ui;
     Player _player;
     int _weakPosIndex;

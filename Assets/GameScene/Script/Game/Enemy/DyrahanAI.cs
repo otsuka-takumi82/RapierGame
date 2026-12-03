@@ -10,17 +10,22 @@ public class DyrahanAI : AttackAIBase
     {
         //await UniTask.WaitUntil(() => _enemy._isAttack[0], cancellationToken: _cts.Token);
         Debug.Log("hol");
-        if (_attackState != AttackState.Stay)
+        if (_enemy._attackState != Enemy.AttackState.Stay)
         {
-            if (_attackState == AttackState.Attack1)
+            if (_enemy._attackState == Enemy.AttackState.Attack1)
             {
                 _attackEvents[0].Invoke();
-                _attackState = AttackState.Attack2;
+                _enemy._attackState = Enemy.AttackState.Attack2;
             }
-            else if (_attackState == AttackState.Attack2)
+            else if (_enemy._attackState == Enemy.AttackState.Attack2)
             {
                 _attackEvents[1].Invoke();
-                _attackState = AttackState.Stay;
+                _enemy._attackState = Enemy.AttackState.Stay;
+            }
+            else if (_enemy._attackState == Enemy.AttackState.Rush)
+            {
+                _attackEvents[2].Invoke();
+                _enemy._attackState = Enemy.AttackState.Attack1;
             }
 
             _enemy._isAttack[1] = true;
@@ -35,7 +40,7 @@ public class DyrahanAI : AttackAIBase
             sty.enabled = true;
             await UniTask.WaitForSeconds(3, cancellationToken: _cts.Token);
             sty.enabled = false;
-            _attackState = AttackState.Attack1;
+            _enemy._attackState = Enemy.AttackState.Attack1;
             _enemy._isAttack[1] = false;
             _enemy._isAttack[0] = true;
         }
