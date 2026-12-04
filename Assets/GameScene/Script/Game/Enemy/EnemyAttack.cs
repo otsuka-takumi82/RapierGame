@@ -3,6 +3,7 @@ using UnityEngine;
 public class EnemyAttack : MonoBehaviour
 {
     [SerializeField] public float _power;
+    [SerializeField] public float _jump;
     Rigidbody _rb;
     Player _player;
     Enemy _enemy;
@@ -25,7 +26,7 @@ public class EnemyAttack : MonoBehaviour
         {
             Debug.Log("Rush");
             transform.LookAt(_player.transform.position);
-            _rb.AddForce(transform.forward * _power, ForceMode.Impulse);
+            _rb.AddForce(transform.forward * _power + Vector3.up * _jump, ForceMode.Impulse);
         }
     }
 }

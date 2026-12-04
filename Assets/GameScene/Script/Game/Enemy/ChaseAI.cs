@@ -5,7 +5,7 @@ using UnityEngine.AI;
 
 public class ChaseAI : MonoBehaviour
 {
-    [SerializeField, Header("プレイヤーとの距離")] public float _distance = 5f;
+    [SerializeField, Header("プレイヤーとの距離")] public float[] _distance;
     NavMeshAgent _navAgent;
     Player _player;
     UIView _ui;
@@ -42,34 +42,32 @@ public class ChaseAI : MonoBehaviour
         //    Move();
         //}
     }
-    public void Move()
-    {
+    //public void Move()
+    //{
 
-        Vector3 direction = _player.transform.position.ChangeVector3(y: 0) - transform.position.ChangeVector3(y: 0);
-        Quaternion targetPos = Quaternion.LookRotation(direction);
-        float distance = (_player.transform.position - transform.position).magnitude;
-        if (distance >= _distance)
-        {
-            //範囲外
-            _enemy._chaseState = Enemy.ChaseState.Apart;
-            _enemy._isAttack[0] = false;
-        }
-        else
-        {
-            //範囲内
-            _enemy._chaseState = Enemy.ChaseState.CanAttack;
-            _enemy._isAttack[0] = true;
-        }
-        if (!_enemy._isAttack[1])
-        {
-            transform.rotation = Quaternion.Slerp(transform.rotation, targetPos, 0.1f);
-            transform.position = Vector3.MoveTowards(transform.position, _player.transform.position, _enemy._speed[0] / 100);
-        }
-    }
+    //    Vector3 direction = _player.transform.position.ChangeVector3(y: 0) - transform.position.ChangeVector3(y: 0);
+    //    Quaternion targetPos = Quaternion.LookRotation(direction);
+    //    float distance = (_player.transform.position - transform.position).magnitude;
+    //    if (distance >= _distance)
+    //    {
+    //        //範囲外
+    //        _enemy._isAttack[0] = false;
+    //    }
+    //    else
+    //    {
+    //        //範囲内
+    //        _enemy._isAttack[0] = true;
+    //    }
+    //    if (!_enemy._isAttack[1])
+    //    {
+    //        transform.rotation = Quaternion.Slerp(transform.rotation, targetPos, 0.1f);
+    //        transform.position = Vector3.MoveTowards(transform.position, _player.transform.position, _enemy._speed[0] / 100);
+    //    }
+    //}
     public void NavMove()
     {
         float distance = (_player.transform.position - transform.position).magnitude;
-        if (distance >= _distance)
+        if (distance >= _distance[0])
         {
             //範囲外
             //_enemy._isAttack[0] = false;
@@ -82,9 +80,14 @@ public class ChaseAI : MonoBehaviour
             if( _enemy._isAttack[0])
             {
                 SetAgent(false);
+                _enemy._chaseState = Enemy.ChaseState.CanAttack;
                 GetComponent<AttackAIBase>()?.EnemyAttack();
                 _enemy._isAttack[0] = false;
             }
+        }
+        if (distance >= _distance[1])
+        {
+            _enemy._chaseState = Enemy.ChaseState.Apart;
         }
 
         if (!_enemy._isAttack[1])

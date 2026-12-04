@@ -20,14 +20,14 @@ public class StayAI : MonoBehaviour
         {
             // 3. 位置を確定したあとに targetTransform を注視する
             transform.LookAt(targetTransform);
-            transform.position += Vector3.right * sideSpeed * Time.deltaTime;
+            transform.localPosition += Vector3.right * sideSpeed * Time.deltaTime;
             if(_enemy._chaseState == Enemy.ChaseState.Apart)
             {
                 DyrahanAI dy = default;
                 if(dy = GetComponent<DyrahanAI>())
                 {
                     _enemy._attackState = Enemy.AttackState.Rush;
-                    dy.EnemyAttack().Forget();
+                    dy.Rush();
                 }
                 enabled = false;
             }

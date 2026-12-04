@@ -22,12 +22,6 @@ public class DyrahanAI : AttackAIBase
                 _attackEvents[1].Invoke();
                 _enemy._attackState = Enemy.AttackState.Stay;
             }
-            else if (_enemy._attackState == Enemy.AttackState.Rush)
-            {
-                _attackEvents[2].Invoke();
-                _enemy._attackState = Enemy.AttackState.Attack1;
-            }
-
             _enemy._isAttack[1] = true;
             await UniTask.WaitForSeconds(1, cancellationToken: _cts.Token);
             _enemy._isAttack[1] = false;
@@ -59,6 +53,14 @@ public class DyrahanAI : AttackAIBase
         if (_enemy._isAttack[0])
         {
             AttackCol(_cts.Token, 2).Forget();
+        }
+    }
+    public void Rush()
+    {
+        if (_enemy._attackState == Enemy.AttackState.Rush)
+        {
+            _attackEvents[2].Invoke();
+            _enemy._attackState = Enemy.AttackState.Attack1;
         }
     }
 }

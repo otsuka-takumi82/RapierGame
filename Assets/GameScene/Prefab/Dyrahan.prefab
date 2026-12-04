@@ -37903,7 +37903,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 0}
-  m_VersionIndex: 756
+  m_VersionIndex: 774
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []
@@ -38345,7 +38345,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 0}
-  m_VersionIndex: 4042
+  m_VersionIndex: 4060
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []
@@ -38979,7 +38979,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 0}
-  m_VersionIndex: 5139
+  m_VersionIndex: 5157
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []
@@ -77327,7 +77327,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 0}
-  m_VersionIndex: 756
+  m_VersionIndex: 774
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []
@@ -77576,6 +77576,7 @@ GameObject:
   - component: {fileID: 1249120667988808243}
   - component: {fileID: 4811775136442672699}
   - component: {fileID: 689924886465146808}
+  - component: {fileID: 3007962034426122362}
   m_Layer: 10
   m_Name: Dyrahan
   m_TagString: Enemy
@@ -77812,7 +77813,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 0}
-  m_VersionIndex: 3140
+  m_VersionIndex: 3158
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []
@@ -77972,6 +77973,8 @@ MonoBehaviour:
   - {fileID: 2409012934410855428}
   - {fileID: 9041728390388135679}
   _enemyHp: {fileID: 3835975329104697349}
+  _attackState: 1
+  _chaseState: 0
   _isActive: 0
   _isAttack: 0100
 --- !u!95 &8764720813056015195
@@ -78072,12 +78075,25 @@ MonoBehaviour:
           m_StringArgument: Attack2
           m_BoolArgument: 0
         m_CallState: 2
+  - m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 3007962034426122362}
+        m_TargetAssemblyTypeName: EnemyAttack, Assembly-CSharp
+        m_MethodName: Rush
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: Attack2
+          m_BoolArgument: 0
+        m_CallState: 2
   _attackCollider:
   - {fileID: 1451056739116720088}
   - {fileID: 2268713133784933612}
   - {fileID: 2941891567341536847}
   _player: {fileID: 0}
-  _attackState: 1
   _enemy: {fileID: 0}
 --- !u!114 &689924886465146808
 MonoBehaviour:
@@ -78093,3 +78109,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::StayAI
   targetTransform: {fileID: 0}
   sideSpeed: 2
+  _enemy: {fileID: 0}
+--- !u!114 &3007962034426122362
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8883807898183813857}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 809d7339e9e9b8e479252d45bde707c0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyAttack
+  _power: 10
