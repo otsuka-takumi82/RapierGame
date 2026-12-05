@@ -11,6 +11,7 @@ public class ChaseAI : MonoBehaviour
     Player _player;
     UIView _ui;
     Enemy _enemy;
+    bool _throw = true;
     //CancellationTokenSource _cts;
     private void Awake()
     {
@@ -121,6 +122,13 @@ public class ChaseAI : MonoBehaviour
             else if (_enemy._chaseState == Enemy.ChaseState.Apart)
             {
                 //範囲外（長）
+                if (_throw && _enemy._actionState == Enemy.ActionState.Chase)
+                {
+                    Debug.Log("throw");
+                    _enemy._attackState = Enemy.AttackState.Attack3;
+                    GetComponent<AttackAIBase>()?.EnemyAttack().Forget();
+                    _throw = false;
+                }
                 DelAgent();
             }
         }

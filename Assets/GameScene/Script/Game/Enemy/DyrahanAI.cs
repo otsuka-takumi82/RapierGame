@@ -11,7 +11,7 @@ public class DyrahanAI : AttackAIBase
     {
         //await UniTask.WaitUntil(() => _enemy._isAttack[0], cancellationToken: _cts.Token);
         _enemy._actionState = Enemy.ActionState.isAttack;
-        if (_enemy._attackState != Enemy.AttackState.Stay)
+        if (_enemy._attackState != Enemy.AttackState.Stay && _enemy._attackState != Enemy.AttackState.Attack3)
         {
             if (_enemy._attackState == Enemy.AttackState.Attack1)
             {
@@ -28,14 +28,22 @@ public class DyrahanAI : AttackAIBase
             _enemy._chaseState = Enemy.ChaseState.GoAttack;
             EnemyAttack().Forget();
         }
-        else
+        else if (_enemy._attackState == Enemy.AttackState.Attack3)
+        {
+            _attackEvents[3].Invoke();
+            await UniTask.WaitForSeconds(3, cancellationToken: _cts.Token);
+            _enemy._actionState = Enemy.ActionState.Chase;
+            _enemy._chaseState = Enemy.ChaseState.GoAttack;
+            _enemy._attackState = Enemy.AttackState.Attack1;
+        }
+        else if (_enemy._attackState == Enemy.AttackState.Stay)
         {
             StayAI sty = GetComponent<StayAI>();
             sty.enabled = true;
             await UniTask.WaitForSeconds(3, cancellationToken: _cts.Token);
-            if(TryGetComponent(out NavMeshAgent agent))
+            if (TryGetComponent(out NavMeshAgent agent))
             {
-                if(agent.enabled == false)
+                if (agent.enabled == false)
                     agent.enabled = true;
             }
             _enemy._actionState = Enemy.ActionState.Chase;
