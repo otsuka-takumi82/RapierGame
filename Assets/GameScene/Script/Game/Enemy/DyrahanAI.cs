@@ -2,6 +2,7 @@ using Cysharp.Threading.Tasks;
 using System.Threading;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.AI;
 
 public class DyrahanAI : AttackAIBase
 {
@@ -9,8 +10,7 @@ public class DyrahanAI : AttackAIBase
     public override async UniTask EnemyAttack()
     {
         //await UniTask.WaitUntil(() => _enemy._isAttack[0], cancellationToken: _cts.Token);
-        _enemy._chaseState = Enemy.ChaseState.DoAttack;
-        _enemy._isAttack = true;
+        _enemy._actionState = Enemy.ActionState.isAttack;
         if (_enemy._attackState != Enemy.AttackState.Stay)
         {
             if (_enemy._attackState == Enemy.AttackState.Attack1)
@@ -24,7 +24,7 @@ public class DyrahanAI : AttackAIBase
                 _enemy._attackState = Enemy.AttackState.Stay;
             }
             await UniTask.WaitForSeconds(1, cancellationToken: _cts.Token);
-            _enemy._isAttack = false;
+            _enemy._actionState = Enemy.ActionState.Chase;
             _enemy._chaseState = Enemy.ChaseState.GoAttack;
             EnemyAttack().Forget();
         }
@@ -33,7 +33,12 @@ public class DyrahanAI : AttackAIBase
             StayAI sty = GetComponent<StayAI>();
             sty.enabled = true;
             await UniTask.WaitForSeconds(3, cancellationToken: _cts.Token);
-            _enemy._isAttack = false;
+            if(TryGetComponent(out NavMeshAgent agent))
+            {
+                if(agent.enabled == false)
+                    agent.enabled = true;
+            }
+            _enemy._actionState = Enemy.ActionState.Chase;
             _enemy._chaseState = Enemy.ChaseState.GoAttack;
             sty.enabled = false;
             _enemy._attackState = Enemy.AttackState.Attack1;

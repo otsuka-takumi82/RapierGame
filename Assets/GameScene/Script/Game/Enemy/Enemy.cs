@@ -47,6 +47,29 @@ public class Enemy : MonoBehaviour, IHelthSystem
         /// 発見：◯　攻撃している
         /// </summary>
     }
+    public enum ActionState
+    {
+        /// <summary>
+        /// 発見：✕　無
+        /// </summary>
+        None,
+        /// <summary>
+        /// 発見：✕　探している
+        /// </summary>
+        Discove,
+        /// <summary>
+        /// 発見：◯　ダウンしている
+        /// </summary>
+        Down,
+        /// <summary>
+        /// 発見：◯　追跡している
+        /// </summary>
+        Chase,
+        /// <summary>
+        /// 発見：◯　攻撃している
+        /// </summary>
+        isAttack,
+    }
     #endregion 敵が攻撃時なにするか
     [SerializeField, Header("最大HP")] public float _maxHp;
     public float _currentHp;
@@ -58,12 +81,11 @@ public class Enemy : MonoBehaviour, IHelthSystem
     [SerializeField, Header("敵HP ")] public Image _enemyHp;
     public AttackState _attackState = AttackState.Attack1;
     public ChaseState _chaseState = ChaseState.None;
+    public ActionState _actionState = ActionState.Chase;
     UIView _ui;
     Player _player;
     int _weakPosIndex;
     public bool _isActive;
-
-    public bool _isAttack;
     private void Awake()
     {
         _player = FindFirstObjectByType<Player>();

@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.AI;
 
 public class EnemyAttack : MonoBehaviour
 {
@@ -22,11 +23,13 @@ public class EnemyAttack : MonoBehaviour
     }
     public void Rush()
     {
-        if( _player != null )
+        if (TryGetComponent(out NavMeshAgent agent))
+            agent.enabled = false;
+        if ( _player != null )
         {
             Debug.Log("Rush");
             transform.LookAt(_player.transform.position);
-            _rb.AddForce(transform.forward * _power + Vector3.up * _jump, ForceMode.Impulse);
+            _rb.AddForce((transform.forward * _power) + (Vector3.up * _jump), ForceMode.Impulse);
         }
     }
 }

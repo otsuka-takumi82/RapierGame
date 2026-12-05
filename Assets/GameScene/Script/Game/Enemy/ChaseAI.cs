@@ -104,22 +104,40 @@ public class ChaseAI : MonoBehaviour
     public void NavMove()
     {
         float distance = (_player.transform.position - transform.position).magnitude;
-        if (_enemy._chaseState == Enemy.ChaseState.GoAttack)
+        if(_enemy._actionState != Enemy.ActionState.Down && 
+            _enemy._actionState != Enemy.ActionState.None && 
+            _enemy._actionState != Enemy.ActionState.Discove)
         {
-            //範囲外
-            SetAgent(_player.transform.position);
+            if (_enemy._chaseState == Enemy.ChaseState.GoAttack && _enemy._actionState == Enemy.ActionState.Chase)
+            {
+                //範囲外
+                SetAgent(_player.transform.position);
+            }
+            else if (_enemy._chaseState == Enemy.ChaseState.CanAttack && _enemy._actionState == Enemy.ActionState.Chase)
+            {
+                //範囲内
+                DelAgent();
+                GetComponent<AttackAIBase>()?.EnemyAttack().Forget();
+            }
+            else if (_enemy._chaseState == Enemy.ChaseState.Apart)
+            {
+                //範囲外（長）
+                DelAgent();
+            }
         }
-        else if (_enemy._chaseState == Enemy.ChaseState.CanAttack)
+        else if(_enemy._actionState != Enemy.ActionState.Down)
         {
-            //範囲内
-            DelAgent();
-            GetComponent<AttackAIBase>()?.EnemyAttack().Forget();
+
         }
-        else if (_enemy._chaseState == Enemy.ChaseState.Apart)
+        else if(_enemy._actionState != Enemy.ActionState.Discove)
         {
-            //範囲内
-            DelAgent();
+
         }
+        else
+        {
+
+        }
+        
     }
     public void StateChage()
     {
@@ -128,12 +146,12 @@ public class ChaseAI : MonoBehaviour
         {
             _enemy._chaseState = Enemy.ChaseState.Apart;
         }
-        else if (distance >= _distance[0] && !_enemy._isAttack)
+        else if (distance >= _distance[0] && _enemy._actionState == Enemy.ActionState.Chase)
         {
             //攻撃範囲外
             _enemy._chaseState = Enemy.ChaseState.GoAttack;
         }
-        else if(distance < _distance[0] && !_enemy._isAttack)
+        else if(distance < _distance[0] && _enemy._actionState == Enemy.ActionState.Chase)
         {
             //攻撃範囲内
             _enemy._chaseState = Enemy.ChaseState.CanAttack;
@@ -142,11 +160,17 @@ public class ChaseAI : MonoBehaviour
     }
     public void SetAgent(Vector3 chasePos)
     {
-        if(chasePos != null)
-            _navAgent.SetDestination(chasePos);
+        if(_navAgent.enabled != false)
+        {
+            if (chasePos != null)
+                _navAgent.SetDestination(chasePos);
+        }
     }
     public void DelAgent()
     {
-        _navAgent.ResetPath();
+        if (_navAgent.enabled != false)
+        {
+            _navAgent.ResetPath();
+        }
     }
 }
