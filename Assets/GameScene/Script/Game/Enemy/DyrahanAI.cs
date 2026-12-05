@@ -66,6 +66,11 @@ public class DyrahanAI : AttackAIBase
         //if (_enemy._isAttack[0])
             AttackCol(_cts.Token, 2).Forget();
     }
+    public void AttackRush()
+    {
+        //if (_enemy._isAttack[0])
+            AttackCol(_cts.Token, 3).Forget();
+    }
     public void Rush()
     {
         if (_enemy._attackState == Enemy.AttackState.Rush)

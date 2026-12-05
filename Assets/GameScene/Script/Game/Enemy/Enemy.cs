@@ -86,6 +86,7 @@ public class Enemy : MonoBehaviour, IHelthSystem
     Player _player;
     int _weakPosIndex;
     public bool _isActive;
+    public bool _throw = true;
     private void Awake()
     {
         _player = FindFirstObjectByType<Player>();
