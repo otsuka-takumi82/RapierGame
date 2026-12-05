@@ -9,13 +9,14 @@ public class AttackAI : AttackAIBase
     {
             //await UniTask.WaitUntil(() => _enemy._isAttack[0], cancellationToken: ct);
             _attackEvents[0].Invoke();
-            _enemy._isAttack[1] = true;
+            //_enemy._isAttack[1] = true;
             await UniTask.WaitForSeconds(2f, cancellationToken: _cts.Token);
-            _enemy._isAttack[1] = false;
+            //_enemy._isAttack[1] = false;
     }
     public override void Attack()
     {
-        if (_enemy._isAttack[0])
+        //↓_enemy._isAttack[0]
+        if (true)
         {
             //var ct = this.GetCancellationTokenOnDestroy();
             AttackCol(_cts.Token).Forget();

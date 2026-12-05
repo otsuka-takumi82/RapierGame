@@ -19,10 +19,33 @@ public class Enemy : MonoBehaviour, IHelthSystem
     }
     public enum ChaseState
     {
+        /// <summary>
+        /// 発見：✕　無
+        /// </summary>
         None,
+        /// <summary>
+        /// 発見：✕　探している
+        /// </summary>
+        Exproer,
+        /// <summary>
+        /// 発見：◯　見つかってるけど離れてる
+        /// </summary>
+        Apart,
+        /// <summary>
+        /// 発見：◯　攻撃するために近づく
+        /// </summary>
+        GoAttack,
+        /// <summary>
+        /// 発見：◯　見つかって攻撃できる
+        /// </summary>
         CanAttack,
-        Apart
-
+        /// <summary>
+        /// 発見：◯　攻撃している
+        /// </summary>
+        DoAttack,
+        /// <summary>
+        /// 発見：◯　攻撃している
+        /// </summary>
     }
     #endregion 敵が攻撃時なにするか
     [SerializeField, Header("最大HP")] public float _maxHp;
@@ -40,7 +63,7 @@ public class Enemy : MonoBehaviour, IHelthSystem
     int _weakPosIndex;
     public bool _isActive;
 
-    public bool[] _isAttack = new bool[2];
+    public bool _isAttack;
     private void Awake()
     {
         _player = FindFirstObjectByType<Player>();
@@ -61,7 +84,7 @@ public class Enemy : MonoBehaviour, IHelthSystem
     // Update is called once per frame
     void Update()
     {
-        //Debug.Log(_isActive);
+
     }
     
     public void ModifyHelth(float amount, float pile = 1)

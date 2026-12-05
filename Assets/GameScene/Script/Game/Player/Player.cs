@@ -197,8 +197,7 @@ public class Player : MonoBehaviour,IHelthSystem
             }
             else if(hit.collider.gameObject.CompareTag("Eye"))
             {
-                Eye eye = hit.collider.gameObject.GetComponent<Eye>();
-                eye.ZeroOrOne();
+                hit.collider.gameObject.GetComponent<Eye>()?.ZeroOrOne();
             }
             else if(hit.collider.gameObject.CompareTag("Potion"))
             {

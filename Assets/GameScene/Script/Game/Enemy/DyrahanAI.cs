@@ -9,7 +9,8 @@ public class DyrahanAI : AttackAIBase
     public override async UniTask EnemyAttack()
     {
         //await UniTask.WaitUntil(() => _enemy._isAttack[0], cancellationToken: _cts.Token);
-        Debug.Log("hol");
+        _enemy._chaseState = Enemy.ChaseState.DoAttack;
+        _enemy._isAttack = true;
         if (_enemy._attackState != Enemy.AttackState.Stay)
         {
             if (_enemy._attackState == Enemy.AttackState.Attack1)
@@ -22,21 +23,20 @@ public class DyrahanAI : AttackAIBase
                 _attackEvents[1].Invoke();
                 _enemy._attackState = Enemy.AttackState.Stay;
             }
-            _enemy._isAttack[1] = true;
             await UniTask.WaitForSeconds(1, cancellationToken: _cts.Token);
-            _enemy._isAttack[1] = false;
+            _enemy._isAttack = false;
+            _enemy._chaseState = Enemy.ChaseState.GoAttack;
             EnemyAttack().Forget();
         }
         else
         {
             StayAI sty = GetComponent<StayAI>();
-            _enemy._isAttack[1] = true;
             sty.enabled = true;
             await UniTask.WaitForSeconds(3, cancellationToken: _cts.Token);
+            _enemy._isAttack = false;
+            _enemy._chaseState = Enemy.ChaseState.GoAttack;
             sty.enabled = false;
             _enemy._attackState = Enemy.AttackState.Attack1;
-            _enemy._isAttack[1] = false;
-            _enemy._isAttack[0] = true;
         }
     }
     //アニメーションで呼ばれる攻撃のメソッド
@@ -50,10 +50,8 @@ public class DyrahanAI : AttackAIBase
     }
     public void AttackTwo()
     {
-        if (_enemy._isAttack[0])
-        {
+        //if (_enemy._isAttack[0])
             AttackCol(_cts.Token, 2).Forget();
-        }
     }
     public void Rush()
     {

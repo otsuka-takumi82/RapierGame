@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class Censor : MonoBehaviour
 {
-    [SerializeField] Enemy _en;
+    [SerializeField] public Enemy _en;
     private void Awake()
     {
 
@@ -27,7 +27,7 @@ public class Censor : MonoBehaviour
             {
                 if (hit.collider.gameObject.CompareTag("PlayerTag"))
                 {
-                    _en._isActive = true;
+                    WatchPlayer();
                 }
                 //else if (hit.collider.gameObject.CompareTag("Wall"))
                 //{
@@ -35,5 +35,9 @@ public class Censor : MonoBehaviour
                 //}
             }
         }
+    }
+    public virtual void WatchPlayer()
+    {
+        _en._isActive = true;
     }
 }

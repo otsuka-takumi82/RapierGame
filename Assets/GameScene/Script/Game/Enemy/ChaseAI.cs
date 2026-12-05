@@ -1,3 +1,4 @@
+using Cysharp.Threading.Tasks;
 using System.Collections;
 using Unity.VisualScripting;
 using UnityEngine;
@@ -28,11 +29,12 @@ public class ChaseAI : MonoBehaviour
     {
         if (_enemy._isActive)
         {
+            StateChage();
             NavMove();
         }
         else
         {
-            SetAgent(false);
+            DelAgent();
         }
     }
     private void FixedUpdate()
@@ -64,46 +66,87 @@ public class ChaseAI : MonoBehaviour
     //        transform.position = Vector3.MoveTowards(transform.position, _player.transform.position, _enemy._speed[0] / 100);
     //    }
     //}
+    //public void NavMove()
+    //{
+    //    float distance = (_player.transform.position - transform.position).magnitude;
+    //    if (distance >= _distance[0])
+    //    {
+    //        //範囲外
+    //        //_enemy._isAttack[0] = false;
+    //        SetAgent(_player.transform.position);
+    //    }
+    //    else
+    //    {
+    //        //範囲内
+    //        //_enemy._isAttack[0] = true;
+    //        if( _enemy._isAttack[0])
+    //        {
+    //            SetAgent(default);
+    //            _enemy._chaseState = Enemy.ChaseState.CanAttack;
+    //            GetComponent<AttackAIBase>()?.EnemyAttack();
+    //            _enemy._isAttack[0] = false;
+    //        }
+    //    }
+    //    if (distance >= _distance[1])
+    //    {
+    //        _enemy._chaseState = Enemy.ChaseState.Apart;
+    //    }
+
+    //    if (!_enemy._isAttack[1])
+    //    {
+    //        SetAgent(_player.transform.position);
+    //    }
+    //    else if( _enemy._isAttack[1])
+    //    {
+    //        SetAgent(default);
+    //    }
+    //}
     public void NavMove()
     {
         float distance = (_player.transform.position - transform.position).magnitude;
-        if (distance >= _distance[0])
+        if (_enemy._chaseState == Enemy.ChaseState.GoAttack)
         {
             //範囲外
-            //_enemy._isAttack[0] = false;
-            SetAgent(true);
+            SetAgent(_player.transform.position);
         }
-        else
+        else if (_enemy._chaseState == Enemy.ChaseState.CanAttack)
         {
             //範囲内
-            //_enemy._isAttack[0] = true;
-            if( _enemy._isAttack[0])
-            {
-                SetAgent(false);
-                _enemy._chaseState = Enemy.ChaseState.CanAttack;
-                GetComponent<AttackAIBase>()?.EnemyAttack();
-                _enemy._isAttack[0] = false;
-            }
+            DelAgent();
+            GetComponent<AttackAIBase>()?.EnemyAttack().Forget();
         }
+        else if (_enemy._chaseState == Enemy.ChaseState.Apart)
+        {
+            //範囲内
+            DelAgent();
+        }
+    }
+    public void StateChage()
+    {
+        float distance = (_player.transform.position - transform.position).magnitude;
         if (distance >= _distance[1])
         {
             _enemy._chaseState = Enemy.ChaseState.Apart;
         }
-
-        if (!_enemy._isAttack[1])
+        else if (distance >= _distance[0] && !_enemy._isAttack)
         {
-            SetAgent(true);
+            //攻撃範囲外
+            _enemy._chaseState = Enemy.ChaseState.GoAttack;
         }
-        else if( _enemy._isAttack[1])
+        else if(distance < _distance[0] && !_enemy._isAttack)
         {
-            SetAgent(false);
+            //攻撃範囲内
+            _enemy._chaseState = Enemy.ChaseState.CanAttack;
         }
+        
     }
-    public void SetAgent(bool isChase)
+    public void SetAgent(Vector3 chasePos)
     {
-        if(isChase)
-            _navAgent.SetDestination(_player.transform.position);
-        else
-            _navAgent.ResetPath();
+        if(chasePos != null)
+            _navAgent.SetDestination(chasePos);
+    }
+    public void DelAgent()
+    {
+        _navAgent.ResetPath();
     }
 }
