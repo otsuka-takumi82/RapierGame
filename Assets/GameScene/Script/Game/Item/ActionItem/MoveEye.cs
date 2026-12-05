@@ -90,7 +90,7 @@ public class MoveEye : MonoBehaviour
         Vector3 basePos = _randomPos[_posIndex].position;
         lookPos.y = 0;
         basePos.y = transform.position.y;
-        transform.rotation = Quaternion.LookRotation(lookPos * -1);
+        transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(lookPos * -1), 0.01f);
         transform.position = Vector3.MoveTowards(transform.position, basePos, Time.fixedDeltaTime * _speed);
     }
 }
