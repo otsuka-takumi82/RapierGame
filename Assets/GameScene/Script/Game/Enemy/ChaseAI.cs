@@ -30,7 +30,6 @@ public class ChaseAI : MonoBehaviour
         if (_enemy._isActive)
         {
             StateChage();
-            NavMove();
         }
         else
         {
@@ -145,16 +144,19 @@ public class ChaseAI : MonoBehaviour
         if (distance >= _distance[1])
         {
             _enemy._chaseState = Enemy.ChaseState.Apart;
+            NavMove();
         }
-        else if (distance >= _distance[0] && _enemy._actionState == Enemy.ActionState.Chase)
+        else if (distance >= _distance[0])
         {
             //攻撃範囲外
             _enemy._chaseState = Enemy.ChaseState.GoAttack;
+            NavMove();
         }
-        else if(distance < _distance[0] && _enemy._actionState == Enemy.ActionState.Chase)
+        else if(distance < _distance[0])
         {
             //攻撃範囲内
             _enemy._chaseState = Enemy.ChaseState.CanAttack;
+            NavMove();
         }
         
     }

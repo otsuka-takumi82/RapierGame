@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class StayAI : MonoBehaviour
 {
-    [SerializeField] private Transform targetTransform; // 注視＆公転の中心
+    [SerializeField] private Transform _targetTransform; // 注視＆公転の中心
     [SerializeField] private float sideSpeed = 2f;
     public Enemy _enemy;
     public ChaseAI _chase;
@@ -17,10 +17,12 @@ public class StayAI : MonoBehaviour
 
     private void LateUpdate()
     {
-        if (targetTransform != null)
+        if (_targetTransform != null)
         {
-            // 3. 位置を確定したあとに targetTransform を注視する
-            transform.LookAt(targetTransform);
+            Vector3 direction = _targetTransform.position.ChangeVector3(y: 0) - transform.position.ChangeVector3(y: 0);
+            Quaternion targetPos = Quaternion.LookRotation(direction);
+            transform.rotation = Quaternion.Slerp(transform.rotation, targetPos, 0.01f);
+            //transform.LookAt(_targetTransform);
             transform.localPosition += Vector3.right * sideSpeed * Time.deltaTime;
             if(_enemy._chaseState == Enemy.ChaseState.Apart)
             {
