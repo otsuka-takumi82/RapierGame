@@ -15,7 +15,8 @@ public class Enemy : MonoBehaviour, IHelthSystem
         Attack3,
         Attack4,
         Attack5,
-    　　Rush
+    　　Rush,
+      Round
     }
     public enum ChaseState
     {

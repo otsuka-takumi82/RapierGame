@@ -1,4 +1,5 @@
 using UnityEngine;
+using static MoveEye;
 
 public class DyrahanHed : MonoBehaviour
 {
@@ -10,21 +11,33 @@ public class DyrahanHed : MonoBehaviour
     public void SetHed()
     {
         _dyraHed = FindChildrenWithTag("Eye");
-        _eye = _dyraHed.GetComponent<MoveEye>();
-        _dyraHed.transform.SetParent(_dyraHand);
+        _eye = _dyraHed?.GetComponent<MoveEye>();
+        _dyraHed?.transform.SetParent(_dyraHand);
+    }
+    public void ReleseHed()
+    {
+        _dyraHed?.transform.SetParent(null, true);
+    }
+    public void Round()
+    {
+        ReleseHed();
+        _eye._eyeState = MoveEye.EyeState.Round;
     }
     public void ThrowHed()
     {
-        Vector3 eyedir = _dyraHed.transform.forward;
-        eyedir.y = 0;
-        Rigidbody rb = _dyraHed.GetComponent<Rigidbody>();
-        Player player = FindFirstObjectByType<Player>();
-        _dyraHed.transform.SetParent(null, true);
-        _dyraHed.transform.rotation = Quaternion.LookRotation(eyedir);
-        transform.LookAt(player.transform.position);
-        rb.isKinematic = false;
-        rb.AddForce((transform.forward * _power) + (Vector3.up * _jump), ForceMode.Impulse);
-        _eye._eyeState = MoveEye.EyeState.OutHed;
+        if( _dyraHed != null )
+        {
+            Vector3 eyedir = _dyraHed.transform.forward;
+            eyedir.y = 0;
+            Rigidbody rb = _dyraHed.GetComponent<Rigidbody>();
+            Player player = FindFirstObjectByType<Player>();
+            _dyraHed.transform.SetParent(null, true);
+            _dyraHed.transform.rotation = Quaternion.LookRotation(eyedir);
+            transform.LookAt(player.transform.position);
+            rb.isKinematic = false;
+            rb.AddForce((transform.forward * _power) + (Vector3.up * _jump), ForceMode.Impulse);
+            _eye._eyeState = MoveEye.EyeState.OutHed;
+        }
     }
     public GameObject FindChildrenWithTag(string tagName)
     {
@@ -36,5 +49,9 @@ public class DyrahanHed : MonoBehaviour
             }
         }
         return null;
+    }
+    public void SetRound()
+    {
+        _eye._eyeState = EyeState.Round;
     }
 }

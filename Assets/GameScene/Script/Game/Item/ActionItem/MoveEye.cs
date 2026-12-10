@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.PlayerLoop;
 using static UnityEditor.Experimental.GraphView.GraphView;
 
@@ -8,22 +9,29 @@ public class MoveEye : MonoBehaviour
     {
         InHed,
         OutHed,
-        Move
+        Move,
+        Round,
+        DisRound
     }
     [SerializeField] Transform _player;
+    [SerializeField] Enemy _enemy;
+    [SerializeField] Transform _eyePos;
     [SerializeField] Transform _ray;
     [SerializeField] Transform[] _randomPos;
     [SerializeField] float _distance;
     [SerializeField] float _speed;
+    float _round;
+    [SerializeField] float _fastRound;
     public EyeState _eyeState = EyeState.InHed;
     float _theta;
     float _prevOffset;
+    float[] _prevOffsetRound = new float[2];
     bool _isChanging;
     int _posIndex = 0;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+        _fastRound = _round;
     }
     private void Update()
     {
@@ -38,6 +46,16 @@ public class MoveEye : MonoBehaviour
         if (_eyeState == EyeState.Move)
         {
             Move();
+        }
+        else if( _eyeState == EyeState.Round)
+        {
+            EyeRound();
+            RoundAdd();
+        }
+        else if( _eyeState == EyeState.DisRound)
+        {
+            EyeRound();
+            RoundMinus();
         }
         EyeUpDown();
     }
@@ -62,6 +80,40 @@ public class MoveEye : MonoBehaviour
         float deltaY = currentOffset - _prevOffset;
         _prevOffset = currentOffset;
         transform.position += new Vector3(0, deltaY, 0);
+    }
+    public void EyeRound()
+    {
+        _theta += Time.fixedDeltaTime;
+        float currentOffset = Mathf.Sin(_theta) * _round;
+        float currentOffset2 = Mathf.Cos(_theta) * _round;
+        float deltaX = currentOffset - _prevOffsetRound[0];
+        float deltaZ = currentOffset2 - _prevOffsetRound[1];
+        _prevOffsetRound[0] = currentOffset;
+        _prevOffsetRound[1] = currentOffset2;
+        transform.position += new Vector3(deltaX,0, deltaZ);
+    }
+    public void RoundAdd()
+    {
+        if(_round < _fastRound)
+        {
+            _round++;
+        }
+        else
+        {
+            _eyeState = EyeState.DisRound;
+        }
+    }
+    public void RoundMinus()
+    {
+        if(_round > 0)
+        {
+            _round--;
+        }
+        else
+        {
+            SetHed();
+            _eyeState = EyeState.InHed;
+        }
     }
     public void Move()
     {
@@ -92,5 +144,18 @@ public class MoveEye : MonoBehaviour
         basePos.y = transform.position.y;
         transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(lookPos * -1), 0.01f);
         transform.position = Vector3.MoveTowards(transform.position, basePos, Time.fixedDeltaTime * _speed);
+    }
+    public void SetHed()
+    {
+        if (transform.parent != _enemy.transform)
+        {
+            transform.position = _eyePos.position;
+            Vector3 eyedir = _eyePos.transform.forward;
+            eyedir.y = 0;
+            Rigidbody rb = GetComponent<Rigidbody>();
+            transform.rotation = Quaternion.LookRotation(eyedir);
+            transform.SetParent(_enemy.transform, true);
+        }
+
     }
 }

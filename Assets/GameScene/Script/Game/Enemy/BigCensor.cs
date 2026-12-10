@@ -19,7 +19,7 @@ public class BigCensor : MonoBehaviour
     {
         if (other.gameObject.CompareTag("PlayerTag"))
         {
-
+            Debug.Log("hanareta");
             _en._isActive = false;
             //_en._isAttack[0] = false;
             _en._chaseState = Enemy.ChaseState.None;

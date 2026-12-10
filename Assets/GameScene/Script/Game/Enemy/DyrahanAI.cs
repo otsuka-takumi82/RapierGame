@@ -11,6 +11,7 @@ public class DyrahanAI : AttackAIBase
     {
         //await UniTask.WaitUntil(() => _enemy._isAttack[0], cancellationToken: _cts.Token);
         _enemy._actionState = Enemy.ActionState.isAttack;
+        float waitNum = 1;
         if (_enemy._attackState != Enemy.AttackState.Stay && _enemy._attackState != Enemy.AttackState.Attack3)
         {
             if (_enemy._attackState == Enemy.AttackState.Attack1)
@@ -21,9 +22,23 @@ public class DyrahanAI : AttackAIBase
             else if (_enemy._attackState == Enemy.AttackState.Attack2)
             {
                 _attackEvents[1].Invoke();
+                int random = Random.Range(0, 3);
+                if(random == 0)
+                {
+                    _enemy._attackState = Enemy.AttackState.Round;
+                }
+                else
+                {
+                    _enemy._attackState = Enemy.AttackState.Stay;
+                }
+            }
+            else if (_enemy._attackState == Enemy.AttackState.Round)
+            {
+                _attackEvents[4].Invoke();
+                waitNum = 5;
                 _enemy._attackState = Enemy.AttackState.Stay;
             }
-            await UniTask.WaitForSeconds(1, cancellationToken: _cts.Token);
+            await UniTask.WaitForSeconds(waitNum, cancellationToken: _cts.Token);
             _enemy._actionState = Enemy.ActionState.Chase;
             _enemy._chaseState = Enemy.ChaseState.GoAttack;
             EnemyAttack().Forget();
