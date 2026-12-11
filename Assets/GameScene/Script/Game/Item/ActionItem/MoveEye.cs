@@ -20,7 +20,9 @@ public class MoveEye : MonoBehaviour
     [SerializeField] Transform[] _randomPos;
     [SerializeField] float _distance;
     [SerializeField] float _speed;
-    float _round;
+    [SerializeField] float _spreadSpeed;
+    [SerializeField] float _roundSpeed;
+    float _round = 0;
     [SerializeField] float _fastRound;
     public EyeState _eyeState = EyeState.InHed;
     float _theta;
@@ -31,7 +33,7 @@ public class MoveEye : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        _fastRound = _round;
+
     }
     private void Update()
     {
@@ -57,7 +59,7 @@ public class MoveEye : MonoBehaviour
             EyeRound();
             RoundMinus();
         }
-        EyeUpDown();
+        //EyeUpDown();
     }
     public void RayCastFloor()
     {
@@ -83,7 +85,7 @@ public class MoveEye : MonoBehaviour
     }
     public void EyeRound()
     {
-        _theta += Time.fixedDeltaTime;
+        _theta += Time.fixedDeltaTime * _roundSpeed;
         float currentOffset = Mathf.Sin(_theta) * _round;
         float currentOffset2 = Mathf.Cos(_theta) * _round;
         float deltaX = currentOffset - _prevOffsetRound[0];
@@ -96,7 +98,7 @@ public class MoveEye : MonoBehaviour
     {
         if(_round < _fastRound)
         {
-            _round++;
+            _round += Time.fixedDeltaTime * _spreadSpeed;
         }
         else
         {
@@ -107,7 +109,7 @@ public class MoveEye : MonoBehaviour
     {
         if(_round > 0)
         {
-            _round--;
+            _round -= Time.fixedDeltaTime * _spreadSpeed;
         }
         else
         {

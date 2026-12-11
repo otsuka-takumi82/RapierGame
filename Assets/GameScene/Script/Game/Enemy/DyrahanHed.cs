@@ -7,18 +7,18 @@ public class DyrahanHed : MonoBehaviour
     [SerializeField] public float _power;
     [SerializeField] public float _jump;
     GameObject _dyraHed;
-    MoveEye _eye;
+    [SerializeField]MoveEye _eye;
     public void SetHed()
     {
         _dyraHed = FindChildrenWithTag("Eye");
-        _eye = _dyraHed?.GetComponent<MoveEye>();
         _dyraHed?.transform.SetParent(_dyraHand);
     }
     public void ReleseHed()
     {
+        _dyraHed = FindChildrenWithTag("Eye");
         _dyraHed?.transform.SetParent(null, true);
     }
-    public void Round()
+    public void SetRound()
     {
         ReleseHed();
         _eye._eyeState = MoveEye.EyeState.Round;
@@ -49,9 +49,5 @@ public class DyrahanHed : MonoBehaviour
             }
         }
         return null;
-    }
-    public void SetRound()
-    {
-        _eye._eyeState = EyeState.Round;
     }
 }

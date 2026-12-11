@@ -14,6 +14,7 @@ public class DyrahanAI : AttackAIBase
         float waitNum = 1;
         if (_enemy._attackState != Enemy.AttackState.Stay && _enemy._attackState != Enemy.AttackState.Attack3)
         {
+            _enemy.transform.LookAt(_player.transform.position);
             if (_enemy._attackState == Enemy.AttackState.Attack1)
             {
                 _attackEvents[0].Invoke();
