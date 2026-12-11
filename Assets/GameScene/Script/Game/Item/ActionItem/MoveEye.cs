@@ -1,3 +1,4 @@
+using System.Linq;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.PlayerLoop;
@@ -113,6 +114,7 @@ public class MoveEye : MonoBehaviour
         }
         else
         {
+            _prevOffsetRound.Select(x => x = 0);
             SetHed();
             _eyeState = EyeState.InHed;
         }

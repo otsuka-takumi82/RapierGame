@@ -3,10 +3,6 @@ using UnityEngine;
 public class Censor : MonoBehaviour
 {
     [SerializeField] public Enemy _en;
-    private void Awake()
-    {
-
-    }
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
