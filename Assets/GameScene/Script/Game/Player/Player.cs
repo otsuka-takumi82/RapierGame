@@ -7,6 +7,7 @@ using UnityEngine.UI;
 public class Player : MonoBehaviour,IHelthSystem
 {
     public static Player Instance { get; private set; }
+    [SerializeField, Header("無視レイヤー")] public LayerMask _ignoreLayer;
     [SerializeField, Header("射程距離")] public float _rapierDistance;
     [SerializeField, Header("アイテムの場所")] public Transform[] _itemStock;
     //[SerializeField, Header("刺したアイテム")] public GameObject[] _rapidItem;
@@ -165,7 +166,7 @@ public class Player : MonoBehaviour,IHelthSystem
         RaycastHit hit;
         Debug.DrawRay(ray.origin, ray.direction * _rapierDistance, Color.red);
         _rapierHitPosition = _camera.position + _camera.forward * _rapierDistance;
-        if (Physics.Raycast(ray, out hit, _rapierDistance))
+        if (Physics.Raycast(ray, out hit, _rapierDistance, ~_ignoreLayer))
         {
             _rapierHitPosition = hit.point;
             if (hit.collider.gameObject.CompareTag("Enemy"))
@@ -216,7 +217,7 @@ public class Player : MonoBehaviour,IHelthSystem
         RaycastHit hit;
         Debug.DrawRay(ray.origin, ray.direction * _rapierDistance, Color.blue);
         _rapierHitPosition = _camera.position + _camera.forward * _rapierDistance;
-        if (Physics.Raycast(ray, out hit, _rapierDistance))
+        if (Physics.Raycast(ray, out hit, _rapierDistance,~_ignoreLayer))
         {
             _rapierHitPosition = hit.point;
             if (hit.collider.gameObject.CompareTag("Enemy"))

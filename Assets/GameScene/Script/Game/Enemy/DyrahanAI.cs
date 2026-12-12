@@ -6,12 +6,13 @@ using UnityEngine.AI;
 
 public class DyrahanAI : AttackAIBase
 {
+    [SerializeField]StayAI _sty;
     //攻撃の頻度
     public override async UniTask EnemyAttack()
     {
         //await UniTask.WaitUntil(() => _enemy._isAttack[0], cancellationToken: _cts.Token);
         _enemy._enemyAnim.SetBool("Walk", false);
-        Debug.Log(false);
+        _anim.SetBool("Stay", false);
         _enemy._actionState = Enemy.ActionState.isAttack;
         float waitNum = 2;
         if (_enemy._attackState != Enemy.AttackState.Stay && _enemy._attackState != Enemy.AttackState.Attack3)
@@ -38,41 +39,43 @@ public class DyrahanAI : AttackAIBase
             else if (_enemy._attackState == Enemy.AttackState.Round)
             {
                 _attackEvents[4].Invoke();
-                waitNum = 5;
                 _enemy._attackState = Enemy.AttackState.Stay;
             }
-            await UniTask.WaitForSeconds(waitNum, cancellationToken: _cts.Token);
-            _enemy._actionState = Enemy.ActionState.Chase;
-            _enemy._chaseState = Enemy.ChaseState.GoAttack;
-            EnemyAttack().Forget();
+            //await UniTask.WaitForSeconds(waitNum, cancellationToken: _cts.Token);
+            //_enemy._actionState = Enemy.ActionState.Chase;
+            //_enemy._chaseState = Enemy.ChaseState.GoAttack;
+            //EnemyAttack().Forget();
         }
         else if (_enemy._attackState == Enemy.AttackState.Attack3)
         {
+            //投げ
             _attackEvents[3].Invoke();
-            await UniTask.WaitForSeconds(3, cancellationToken: _cts.Token);
-            _enemy._actionState = Enemy.ActionState.Chase;
-            _enemy._chaseState = Enemy.ChaseState.GoAttack;
-            _enemy._attackState = Enemy.AttackState.Attack1;
+            //await UniTask.WaitForSeconds(3, cancellationToken: _cts.Token);
+            //_enemy._actionState = Enemy.ActionState.Chase;
+            //_enemy._chaseState = Enemy.ChaseState.GoAttack;
+            //_enemy._attackState = Enemy.AttackState.Attack1;
         }
         else if (_enemy._attackState == Enemy.AttackState.Stay)
         {
+            //待機
             _enemy._enemyAnim.SetBool("Stay", true);
-            StayAI sty = GetComponent<StayAI>();
-            sty.enabled = true;
-            await UniTask.WaitForSeconds(3, cancellationToken: _cts.Token);
-            if (TryGetComponent(out NavMeshAgent agent))
-            {
-                if (agent.enabled == false)
-                    agent.enabled = true;
-            }
-            _enemy._actionState = Enemy.ActionState.Chase;
-            _enemy._chaseState = Enemy.ChaseState.GoAttack;
-            sty.enabled = false;
-            _enemy._attackState = Enemy.AttackState.Attack1;
-            _enemy._enemyAnim.SetBool("Stay", false);
+            _anim.SetBool("Stay", true);
+            _sty.enabled = true;
+            //await UniTask.WaitForSeconds(3, cancellationToken: _cts.Token);
+            //if (TryGetComponent(out NavMeshAgent agent))
+            //{
+            //    if (agent.enabled == false)
+            //        agent.enabled = true;
+            //}
+            //_enemy._actionState = Enemy.ActionState.Chase;
+            //_enemy._chaseState = Enemy.ChaseState.GoAttack;
+            //_sty.enabled = false;
+            //_enemy._attackState = Enemy.AttackState.Attack1;
+            //_enemy._enemyAnim.SetBool("Stay", false);
         }
     }
     //アニメーションで呼ばれる攻撃のメソッド
+    #region
     public override void Attack()
     {
         AttackCol(_cts.Token, 0).Forget();
@@ -104,4 +107,35 @@ public class DyrahanAI : AttackAIBase
             _enemy._attackState = Enemy.AttackState.Attack1;
         }
     }
+    #endregion
+    //アニメーション攻撃処理
+    #region
+    public void ComboAttack()
+    {
+        _enemy._actionState = Enemy.ActionState.Chase;
+        _enemy._chaseState = Enemy.ChaseState.GoAttack;
+        EnemyAttack().Forget();
+    }
+    public void ComboThrow()
+    {
+        _enemy._actionState = Enemy.ActionState.Chase;
+        _enemy._chaseState = Enemy.ChaseState.GoAttack;
+        _enemy._attackState = Enemy.AttackState.Attack1;
+    }
+    public void ComboStay()
+    {
+        Debug.Log("come");
+        if (TryGetComponent(out NavMeshAgent agent))
+        {
+            if (agent.enabled == false)
+                agent.enabled = true;
+        }
+        _enemy._actionState = Enemy.ActionState.Chase;
+        _enemy._chaseState = Enemy.ChaseState.GoAttack;
+        _sty.enabled = false;
+        _enemy._attackState = Enemy.AttackState.Attack1;
+        _enemy._enemyAnim.SetBool("Stay", false);
+        _anim.SetBool("Stay", false);
+    }
+    #endregion
 }

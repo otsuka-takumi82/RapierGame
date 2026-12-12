@@ -8,7 +8,7 @@ public class AttackAIBase : MonoBehaviour
     [SerializeField, Header("攻撃時")] public UnityEvent[] _attackEvents;
     [SerializeField, Header("ダメージ判定")] public GameObject[] _attackCollider;
     public Player _player;
-    Animator _anim;
+    public Animator _anim;
     UIView _ui;
     public Enemy _enemy;
     public CancellationTokenSource _cts;
