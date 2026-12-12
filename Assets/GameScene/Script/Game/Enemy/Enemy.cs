@@ -2,6 +2,7 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
 using UniRx;
+using UnityEngine.AI;
 
 public class Enemy : MonoBehaviour, IHelthSystem
 {
@@ -76,10 +77,12 @@ public class Enemy : MonoBehaviour, IHelthSystem
     public float _currentHp;
     [SerializeField, Header("ダメージ")] public float[] _damage;
     [SerializeField, Header("スピード")] public float[] _speed;
+    public float _currentSpeed;
     [SerializeField, Header("弱点")] public GameObject _weakPoints;
     [SerializeField, Header("弱点場所")] public Transform[] _weakPosition;
     Animator _anim;
     [SerializeField, Header("敵HP ")] public Image _enemyHp;
+    [SerializeField] public Animator _enemyAnim;
     public AttackState _attackState = AttackState.Attack1;
     public ChaseState _chaseState = ChaseState.None;
     public ActionState _actionState = ActionState.Chase;
@@ -88,11 +91,16 @@ public class Enemy : MonoBehaviour, IHelthSystem
     int _weakPosIndex;
     public bool _isActive;
     public bool _throw = true;
+    NavMeshAgent _agent;
     private void Awake()
     {
         _player = FindFirstObjectByType<Player>();
         _ui = FindFirstObjectByType<UIView>();
         //_anim = GetComponent<Animator>();
+        if(TryGetComponent<NavMeshAgent>(out NavMeshAgent agent))
+        {
+            _agent = agent;
+        }
     }
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -108,7 +116,12 @@ public class Enemy : MonoBehaviour, IHelthSystem
     // Update is called once per frame
     void Update()
     {
-
+        if(_agent != null)
+        {
+            _currentSpeed = _agent.velocity.magnitude;
+        }
+        _enemyAnim.SetFloat("Speed",_currentSpeed);
+        
     }
     
     public void ModifyHelth(float amount, float pile = 1)

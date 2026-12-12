@@ -111,18 +111,22 @@ public class ChaseAI : MonoBehaviour
             if (_enemy._chaseState == Enemy.ChaseState.GoAttack && _enemy._actionState == Enemy.ActionState.Chase)
             {
                 //範囲外
+                _enemy._enemyAnim.SetBool("Walk", true);
                 SetAgent(_player.transform.position);
             }
             else if (_enemy._chaseState == Enemy.ChaseState.CanAttack && _enemy._actionState == Enemy.ActionState.Chase)
             {
-                if(!_enemy._throw)
+                _enemy._enemyAnim.SetBool("Walk", false);
+                Debug.Log(false);
+                if (!_enemy._throw)
                     _enemy._throw = true;
-                //範囲内
+                //範囲内   
                 DelAgent();
                 GetComponent<AttackAIBase>()?.EnemyAttack().Forget();
             }
             else if (_enemy._chaseState == Enemy.ChaseState.Apart)
             {
+                _enemy._enemyAnim.SetBool("Walk", true);
                 //範囲外（長）
                 if (_enemy._throw && _enemy._actionState == Enemy.ActionState.Chase)
                 {

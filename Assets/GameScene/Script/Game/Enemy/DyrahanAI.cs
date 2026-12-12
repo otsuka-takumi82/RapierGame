@@ -10,8 +10,10 @@ public class DyrahanAI : AttackAIBase
     public override async UniTask EnemyAttack()
     {
         //await UniTask.WaitUntil(() => _enemy._isAttack[0], cancellationToken: _cts.Token);
+        _enemy._enemyAnim.SetBool("Walk", false);
+        Debug.Log(false);
         _enemy._actionState = Enemy.ActionState.isAttack;
-        float waitNum = 1;
+        float waitNum = 2;
         if (_enemy._attackState != Enemy.AttackState.Stay && _enemy._attackState != Enemy.AttackState.Attack3)
         {
             _enemy.transform.LookAt(_player.transform.position);
@@ -54,6 +56,7 @@ public class DyrahanAI : AttackAIBase
         }
         else if (_enemy._attackState == Enemy.AttackState.Stay)
         {
+            _enemy._enemyAnim.SetBool("Stay", true);
             StayAI sty = GetComponent<StayAI>();
             sty.enabled = true;
             await UniTask.WaitForSeconds(3, cancellationToken: _cts.Token);
@@ -66,6 +69,7 @@ public class DyrahanAI : AttackAIBase
             _enemy._chaseState = Enemy.ChaseState.GoAttack;
             sty.enabled = false;
             _enemy._attackState = Enemy.AttackState.Attack1;
+            _enemy._enemyAnim.SetBool("Stay", false);
         }
     }
     //アニメーションで呼ばれる攻撃のメソッド
