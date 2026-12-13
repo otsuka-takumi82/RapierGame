@@ -78185,7 +78185,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 0}
-  m_VersionIndex: 927
+  m_VersionIndex: 933
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []
@@ -116750,7 +116750,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 0}
-  m_VersionIndex: 924
+  m_VersionIndex: 930
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []
@@ -117968,7 +117968,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: -0.8997407, z: 0, w: 0.43642494}
   m_LocalPosition: {x: -438.23, y: -207.6, z: 78.51}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.85106385, y: 0.85106385, z: 0.85106385}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 6102797534643645483}
@@ -118190,7 +118190,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 0}
-  m_VersionIndex: 3308
+  m_VersionIndex: 3314
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []
@@ -119480,7 +119480,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7928902027829534802, guid: 318e429f4792ec4469810fb48fb82ef6, type: 3}
       propertyPath: m_VersionIndex
-      value: 8387
+      value: 8393
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 5697975588803371716, guid: 318e429f4792ec4469810fb48fb82ef6, type: 3}
@@ -119529,7 +119529,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 011d5f6e14369324bbf759ff626c3281, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MoveEye
-  _player: {fileID: 0}
   _enemy: {fileID: 5674254758825321842}
   _eyePos: {fileID: 6102797534643645483}
   _fire: {fileID: 8910237970537541292}

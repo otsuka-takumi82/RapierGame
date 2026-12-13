@@ -15,6 +15,7 @@ TagManager:
   - Eye
   - Potion
   - Foggy
+  - DyrahanPoints
   layers:
   - Default
   - TransparentFX

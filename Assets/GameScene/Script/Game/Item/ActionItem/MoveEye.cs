@@ -14,7 +14,6 @@ public class MoveEye : MonoBehaviour
         Round,
         DisRound
     }
-    [SerializeField] Transform _player;
     [SerializeField] Enemy _enemy;
     [SerializeField] Transform _eyePos;
     [SerializeField] GameObject _fire;
@@ -36,6 +35,7 @@ public class MoveEye : MonoBehaviour
     bool _isChanging;
     int _posIndex = 0;
     Rigidbody _rb;
+    Player _player;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -50,11 +50,19 @@ public class MoveEye : MonoBehaviour
     }
     private void OnEnable()
     {
+        if( _player == null )
+            _player = FindFirstObjectByType<Player>();
         if(_rb == null)
         {
             _rb = GetComponent<Rigidbody>();
         }
         GameManager.Instance._pauseReseum += PauseReseum;
+        Transform dyraPoints = GameObject.FindGameObjectWithTag("DyrahanPoints").transform;
+        for(int i = 0; i < dyraPoints.childCount; i++)
+        {
+            _randomPos[i] = dyraPoints.GetChild(i).transform;
+        }
+        _randomPos[_randomPos.Length - 1] = _player.transform;
     }
     private void OnDisable()
     {

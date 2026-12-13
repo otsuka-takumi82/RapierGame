@@ -11,8 +11,14 @@ public class StayAI : MonoBehaviour
     private float _currentAngle;
     private void Awake()
     {
+        //_enemy = GetComponent<Enemy>();
+        //_chase = GetComponent<ChaseAI>();
+    }
+    private void OnEnable()
+    {
         _enemy = GetComponent<Enemy>();
         _chase = GetComponent<ChaseAI>();
+        _targetTransform = FindFirstObjectByType<Player>().transform;
     }
 
     private void LateUpdate()

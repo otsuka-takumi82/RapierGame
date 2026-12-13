@@ -266,7 +266,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 011d5f6e14369324bbf759ff626c3281, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MoveEye
-  _player: {fileID: 0}
   _enemy: {fileID: 0}
   _eyePos: {fileID: 0}
   _fire: {fileID: 0}
@@ -20616,7 +20615,7 @@ GameObject:
   - component: {fileID: 1434693660}
   m_Layer: 0
   m_Name: DyrahanPoints
-  m_TagString: Untagged
+  m_TagString: DyrahanPoints
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -69220,7 +69219,7 @@ PrefabInstance:
       objectReference: {fileID: 1750310997}
     - target: {fileID: 917637202969378907, guid: 81809132be5152d4980b99d63c8f5416, type: 3}
       propertyPath: m_VersionIndex
-      value: 8390
+      value: 8399
       objectReference: {fileID: 0}
     - target: {fileID: 1470355053666751310, guid: 81809132be5152d4980b99d63c8f5416, type: 3}
       propertyPath: m_Mesh
@@ -69236,7 +69235,7 @@ PrefabInstance:
       objectReference: {fileID: 1136572010}
     - target: {fileID: 1577907408024814450, guid: 81809132be5152d4980b99d63c8f5416, type: 3}
       propertyPath: m_VersionIndex
-      value: 3311
+      value: 3320
       objectReference: {fileID: 0}
     - target: {fileID: 1875861971940970258, guid: 81809132be5152d4980b99d63c8f5416, type: 3}
       propertyPath: m_Mesh
@@ -69244,7 +69243,7 @@ PrefabInstance:
       objectReference: {fileID: 526487137}
     - target: {fileID: 1875861971940970258, guid: 81809132be5152d4980b99d63c8f5416, type: 3}
       propertyPath: m_VersionIndex
-      value: 930
+      value: 939
       objectReference: {fileID: 0}
     - target: {fileID: 2516333270153391435, guid: 81809132be5152d4980b99d63c8f5416, type: 3}
       propertyPath: m_Mesh
@@ -69276,7 +69275,7 @@ PrefabInstance:
       objectReference: {fileID: 1699473799}
     - target: {fileID: 5950279545210492522, guid: 81809132be5152d4980b99d63c8f5416, type: 3}
       propertyPath: m_VersionIndex
-      value: 927
+      value: 936
       objectReference: {fileID: 0}
     - target: {fileID: 6140029733932970974, guid: 81809132be5152d4980b99d63c8f5416, type: 3}
       propertyPath: m_Mesh
@@ -69369,6 +69368,10 @@ PrefabInstance:
     - target: {fileID: 8883807898183813857, guid: 81809132be5152d4980b99d63c8f5416, type: 3}
       propertyPath: m_Name
       value: Dyrahan
+      objectReference: {fileID: 0}
+    - target: {fileID: 8883807898183813857, guid: 81809132be5152d4980b99d63c8f5416, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
