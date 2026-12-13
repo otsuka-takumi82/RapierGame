@@ -30,6 +30,8 @@ public class StayAI : MonoBehaviour
                 if(dy = GetComponent<DyrahanAI>())
                 {
                     _enemy._attackState = Enemy.AttackState.Rush;
+                    _enemy._enemyAnim.SetBool("Walk", false);
+                    _enemy._enemyAnim.SetBool("Stay", false);
                     dy.Rush();
                 }
                 enabled = false;

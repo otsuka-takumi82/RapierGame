@@ -14,7 +14,6 @@ public class DyrahanAI : AttackAIBase
         _enemy._enemyAnim.SetBool("Walk", false);
         _anim.SetBool("Stay", false);
         _enemy._actionState = Enemy.ActionState.isAttack;
-        float waitNum = 2;
         if (_enemy._attackState != Enemy.AttackState.Stay && _enemy._attackState != Enemy.AttackState.Attack3)
         {
             _enemy.transform.LookAt(_player.transform.position);
@@ -31,14 +30,30 @@ public class DyrahanAI : AttackAIBase
                 {
                     _enemy._attackState = Enemy.AttackState.Round;
                 }
-                else
+                else if(random == 1)
                 {
                     _enemy._attackState = Enemy.AttackState.Stay;
+                }
+                else if(random == 2)
+                {
+                    _enemy._attackState = Enemy.AttackState.Attack4;
                 }
             }
             else if (_enemy._attackState == Enemy.AttackState.Round)
             {
                 _attackEvents[4].Invoke();
+                _enemy._attackState = Enemy.AttackState.Stay;
+            }
+            else if(_enemy._attackState == Enemy.AttackState.Attack4)
+            {
+                //逆攻撃
+                _attackEvents[5].Invoke();
+                _enemy._attackState = Enemy.AttackState.Attack5;
+            }
+            else if(_enemy._attackState == Enemy.AttackState.Attack5)
+            {
+                //縦攻撃
+                _attackEvents[6].Invoke();
                 _enemy._attackState = Enemy.AttackState.Stay;
             }
             //await UniTask.WaitForSeconds(waitNum, cancellationToken: _cts.Token);
