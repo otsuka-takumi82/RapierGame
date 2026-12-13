@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class OrbitByAngleXZ : MonoBehaviour
+public class Round : MonoBehaviour
 {
     public Transform _centerTransform;
     public float _radius;

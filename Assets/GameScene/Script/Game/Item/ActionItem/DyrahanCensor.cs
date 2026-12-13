@@ -24,6 +24,13 @@ public class DyrahanCensor : Censor
                 if(_moveEye._eyeState != MoveEye.EyeState.OutHed)
                 {
                     transform.parent.SetParent(_en.transform, true);
+                    if(transform.parent.TryGetComponent<Eye>(out Eye eye))
+                    {
+                        if(eye.enabled)
+                        {
+                            eye.enabled = false;
+                        }
+                    }
                     transform.parent.GetComponent<MoveEye>()._eyeState = MoveEye.EyeState.InHed;
                 }
             }

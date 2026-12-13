@@ -17,12 +17,15 @@ public class MoveEye : MonoBehaviour
     [SerializeField] Transform _player;
     [SerializeField] Enemy _enemy;
     [SerializeField] Transform _eyePos;
+    [SerializeField] GameObject _fire;
+    [SerializeField] GameObject _censor;
     [SerializeField] Transform _ray;
     [SerializeField] Transform[] _randomPos;
     [SerializeField] float _distance;
     [SerializeField] float _speed;
     [SerializeField] float _spreadSpeed;
     [SerializeField] float _roundSpeed;
+    [SerializeField] float _upDown;
     float _round = 0;
     [SerializeField] float _fastRound;
     public EyeState _eyeState = EyeState.InHed;
@@ -60,7 +63,7 @@ public class MoveEye : MonoBehaviour
             EyeRound();
             RoundMinus();
         }
-        //EyeUpDown();
+        EyeUpDown();
     }
     public void RayCastFloor()
     {
@@ -71,7 +74,9 @@ public class MoveEye : MonoBehaviour
         {
             if(hit.collider.gameObject.CompareTag("Floor"))
             {
-                GetComponent<Rigidbody>().isKinematic = true;
+                _fire.SetActive(false);
+                _censor.SetActive(true);
+                GetComponent<Rigidbody>().isKinematic = true; 
                 _eyeState = EyeState.Move;
             }
         }
@@ -79,7 +84,7 @@ public class MoveEye : MonoBehaviour
     public void EyeUpDown()
     {
         _theta += Time.fixedDeltaTime;
-        float currentOffset = Mathf.Sin(_theta);
+        float currentOffset = Mathf.Sin(_theta) * _upDown;
         float deltaY = currentOffset - _prevOffset;
         _prevOffset = currentOffset;
         transform.position += new Vector3(0, deltaY, 0);
@@ -114,6 +119,8 @@ public class MoveEye : MonoBehaviour
         }
         else
         {
+            _fire.SetActive(false);
+            _censor.SetActive(true);
             _prevOffsetRound.Select(x => x = 0);
             SetHed();
             _eyeState = EyeState.InHed;
@@ -153,6 +160,13 @@ public class MoveEye : MonoBehaviour
     {
         if (transform.parent != _enemy.transform)
         {
+            if (TryGetComponent<Eye>(out Eye eye))
+            {
+                if (eye.enabled)
+                {
+                    eye.enabled = false;
+                }
+            }
             transform.position = _eyePos.position;
             Vector3 eyedir = _eyePos.transform.forward;
             eyedir.y = 0;
