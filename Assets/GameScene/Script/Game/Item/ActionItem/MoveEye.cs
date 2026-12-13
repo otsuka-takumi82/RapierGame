@@ -30,10 +30,12 @@ public class MoveEye : MonoBehaviour
     [SerializeField] float _fastRound;
     public EyeState _eyeState = EyeState.InHed;
     float _theta;
+    Vector3 _rbVelocitySave;
     float _prevOffset;
     float[] _prevOffsetRound = new float[2];
     bool _isChanging;
     int _posIndex = 0;
+    Rigidbody _rb;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -46,24 +48,40 @@ public class MoveEye : MonoBehaviour
             RayCastFloor();
         }
     }
+    private void OnEnable()
+    {
+        if(_rb == null)
+        {
+            _rb = GetComponent<Rigidbody>();
+        }
+        GameManager.Instance._pauseReseum += PauseReseum;
+    }
+    private void OnDisable()
+    {
+        if (GameManager.Instance != null)
+            GameManager.Instance._pauseReseum -= PauseReseum;
+    }
     // Update is called once per frame
     private void FixedUpdate()
     {
-        if (_eyeState == EyeState.Move)
+        if(!_enemy._isPaused)
         {
-            Move();
+            if (_eyeState == EyeState.Move)
+            {
+                Move();
+            }
+            else if (_eyeState == EyeState.Round)
+            {
+                EyeRound();
+                RoundAdd();
+            }
+            else if (_eyeState == EyeState.DisRound)
+            {
+                EyeRound();
+                RoundMinus();
+            }
+            EyeUpDown();
         }
-        else if( _eyeState == EyeState.Round)
-        {
-            EyeRound();
-            RoundAdd();
-        }
-        else if( _eyeState == EyeState.DisRound)
-        {
-            EyeRound();
-            RoundMinus();
-        }
-        EyeUpDown();
     }
     public void RayCastFloor()
     {
@@ -175,5 +193,21 @@ public class MoveEye : MonoBehaviour
             transform.SetParent(_enemy.transform, true);
         }
 
+    }
+    public void PauseReseum(bool paused)
+    {
+        if (_rb != null && !_rb.isKinematic)
+        {
+            if (paused)
+            {
+                _rbVelocitySave = _rb.linearVelocity;
+                _rb.Sleep();
+            }
+            else
+            {
+                _rb.WakeUp();
+                _rb.linearVelocity = _rbVelocitySave;
+            }
+        }
     }
 }

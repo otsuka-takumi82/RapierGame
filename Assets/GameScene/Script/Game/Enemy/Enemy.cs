@@ -86,17 +86,21 @@ public class Enemy : MonoBehaviour, IHelthSystem
     public AttackState _attackState = AttackState.Attack1;
     public ChaseState _chaseState = ChaseState.None;
     public ActionState _actionState = ActionState.Chase;
+    public System.Action _death = default;
     UIView _ui;
     Player _player;
+    GameManager _gameManager;
     int _weakPosIndex;
-    public bool _isActive;
-    public bool _throw = true;
+    public bool _isActive; public bool _throw = true;
+    [HideInInspector]public bool _isPaused;
+    //public bool _isPaused = false;
+    public float _animSpeedSave;
     NavMeshAgent _agent;
     private void Awake()
     {
         _player = FindFirstObjectByType<Player>();
         _ui = FindFirstObjectByType<UIView>();
-        //_anim = GetComponent<Animator>();
+        _anim = GetComponent<Animator>();
         if(TryGetComponent<NavMeshAgent>(out NavMeshAgent agent))
         {
             _agent = agent;
@@ -107,10 +111,17 @@ public class Enemy : MonoBehaviour, IHelthSystem
     {
 
     }
+    private void OnEnable()
+    {
+        GameManager.Instance._pauseReseum += PauseReseum;
+        _death += Death;
+    }
     private void OnDisable()
     {
         _currentHp = _maxHp;
-
+        _death -= Death;
+        if (GameManager.Instance != null)
+            GameManager.Instance._pauseReseum -= PauseReseum;
     }
 
     // Update is called once per frame
@@ -131,7 +142,7 @@ public class Enemy : MonoBehaviour, IHelthSystem
         if (_currentHp <= 0)
         {
             //敵倒した処理
-            Death();
+            _death.Invoke();
             gameObject.SetActive(false);
         }
     }
@@ -153,5 +164,21 @@ public class Enemy : MonoBehaviour, IHelthSystem
     public void Death()
     {
         _player._enemyDisabled.Value++;
+    }
+    public void PauseReseum(bool paused)
+    {
+        if(paused)
+        {
+            _isPaused = true;
+            _animSpeedSave = _anim.speed;
+            _anim.speed = 0;
+            _enemyAnim.speed = 0;
+        }
+        else
+        {
+            _isPaused = false;
+            _anim.speed = _animSpeedSave;
+            _enemyAnim.speed = _animSpeedSave;
+        }
     }
 }

@@ -17,13 +17,17 @@ public class AttackAIBase : MonoBehaviour
     /// </summary>
     private void Awake()
     {
-        _enemy = GetComponent<Enemy>();
-        _player = FindFirstObjectByType<Player>();
+        //_enemy = GetComponent<Enemy>();
+        //_player = FindFirstObjectByType<Player>();
         //_ui = FindFirstObjectByType<UIManager>();
-        _anim = GetComponent<Animator>();
+        //_anim = GetComponent<Animator>();
     }
     private void OnEnable()
     {
+        _enemy = GetComponent<Enemy>();
+        _player = FindFirstObjectByType<Player>();
+        _anim = GetComponent<Animator>();
+        _enemy._death += Death;
         _cts?.Cancel();
         _cts?.Dispose();
         _cts = new CancellationTokenSource();
@@ -45,6 +49,7 @@ public class AttackAIBase : MonoBehaviour
     }
     private void OnDisable()
     {
+        _enemy._death -= Death;
         NewMesods.StopAsync(ref _cts);
     }
     //コライダーのつけ消し
@@ -61,6 +66,10 @@ public class AttackAIBase : MonoBehaviour
     }
     //攻撃自体のメソッド
     public virtual void Attack()
+    {
+        Debug.Log("オーバライドしろ");
+    }
+    public virtual void Death()
     {
         Debug.Log("オーバライドしろ");
     }

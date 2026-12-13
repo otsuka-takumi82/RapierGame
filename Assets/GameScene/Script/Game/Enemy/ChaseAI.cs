@@ -9,6 +9,7 @@ public class ChaseAI : MonoBehaviour
 {
     [SerializeField, Header("プレイヤーとの距離")] public float[] _distance;
     NavMeshAgent _navAgent;
+    Vector3 _agentVelocity;
     Player _player;
     UIView _ui;
     Enemy _enemy;
@@ -19,12 +20,15 @@ public class ChaseAI : MonoBehaviour
         _enemy = GetComponent<Enemy>();
         _player = FindFirstObjectByType<Player>();
     }
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    private void OnEnable()
     {
-
+        GameManager.Instance._pauseReseum += PauseReseum;
     }
-
+    private void OnDisable()
+    {
+        if (GameManager.Instance != null)
+            GameManager.Instance._pauseReseum -= PauseReseum;
+    }
     // Update is called once per frame
     void Update()
     {
@@ -117,7 +121,6 @@ public class ChaseAI : MonoBehaviour
             else if (_enemy._chaseState == Enemy.ChaseState.CanAttack && _enemy._actionState == Enemy.ActionState.Chase)
             {
                 _enemy._enemyAnim.SetBool("Walk", false);
-                Debug.Log(false);
                 if (!_enemy._throw)
                     _enemy._throw = true;
                 //範囲内   
@@ -187,6 +190,21 @@ public class ChaseAI : MonoBehaviour
         if (_navAgent.enabled != false)
         {
             _navAgent.ResetPath();
+        }
+    }
+    public void PauseReseum(bool paused)
+    {
+        if(_navAgent != null)
+        {
+            if (paused)
+            {
+                _agentVelocity = _navAgent.velocity;
+                _navAgent.velocity = Vector3.zero;
+            }
+            else
+            {
+                _navAgent.velocity = _agentVelocity;
+            }
         }
     }
 }

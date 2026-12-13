@@ -17,7 +17,7 @@ public class StayAI : MonoBehaviour
 
     private void LateUpdate()
     {
-        if (_targetTransform != null)
+        if (_targetTransform != null && !_enemy._isPaused)
         {
             Vector3 direction = _targetTransform.position.ChangeVector3(y: 0) - transform.position.ChangeVector3(y: 0);
             Quaternion targetPos = Quaternion.LookRotation(direction);

@@ -5,6 +5,7 @@ public class EnemyAttack : MonoBehaviour
 {
     [SerializeField] public float _power;
     [SerializeField] public float _jump;
+    Vector3 _rbVelocitySave;
     Rigidbody _rb;
     Player _player;
     Enemy _enemy;
@@ -14,6 +15,15 @@ public class EnemyAttack : MonoBehaviour
         _player = FindFirstObjectByType<Player>();
         _rb = GetComponent<Rigidbody>();
         _enemy = GetComponent<Enemy>();
+    }
+    private void OnEnable()
+    {
+        GameManager.Instance._pauseReseum += PauseReseum;
+    }
+    private void OnDisable()
+    {
+        if (GameManager.Instance != null)
+            GameManager.Instance._pauseReseum -= PauseReseum;
     }
 
     // Update is called once per frame
@@ -27,9 +37,24 @@ public class EnemyAttack : MonoBehaviour
             agent.enabled = false;
         if ( _player != null )
         {
-            Debug.Log("Rush");
             transform.LookAt(_player.transform.position);
             _rb.AddForce((transform.forward * _power) + (Vector3.up * _jump), ForceMode.Impulse);
+        }
+    }
+    public void PauseReseum(bool paused)
+    {
+        if (_rb != null)
+        {
+            if (paused)
+            {
+                _rbVelocitySave = _rb.linearVelocity;
+                _rb.Sleep();
+            }
+            else
+            {
+                _rb.WakeUp();
+                _rb.linearVelocity = _rbVelocitySave;
+            }
         }
     }
 }

@@ -7,6 +7,7 @@ using UnityEngine.AI;
 public class DyrahanAI : AttackAIBase
 {
     [SerializeField]StayAI _sty;
+    [SerializeField]GameObject _eye;
     //攻撃の頻度
     public override async UniTask EnemyAttack()
     {
@@ -139,7 +140,6 @@ public class DyrahanAI : AttackAIBase
     }
     public void ComboStay()
     {
-        Debug.Log("come");
         if (TryGetComponent(out NavMeshAgent agent))
         {
             if (agent.enabled == false)
@@ -153,4 +153,8 @@ public class DyrahanAI : AttackAIBase
         _anim.SetBool("Stay", false);
     }
     #endregion
+    public override void Death()
+    {
+        _eye.SetActive(false);
+    }
 }
