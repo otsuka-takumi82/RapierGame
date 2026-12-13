@@ -28,6 +28,7 @@ public class AttackAIBase : MonoBehaviour
         _player = FindFirstObjectByType<Player>();
         _anim = GetComponent<Animator>();
         _enemy._death += Death;
+        _enemy._wakeUp += WakeUp;
         _cts?.Cancel();
         _cts?.Dispose();
         _cts = new CancellationTokenSource();
@@ -50,6 +51,7 @@ public class AttackAIBase : MonoBehaviour
     private void OnDisable()
     {
         _enemy._death -= Death;
+        _enemy._wakeUp -= WakeUp;
         NewMesods.StopAsync(ref _cts);
     }
     //コライダーのつけ消し
@@ -70,6 +72,10 @@ public class AttackAIBase : MonoBehaviour
         Debug.Log("オーバライドしろ");
     }
     public virtual void Death()
+    {
+        Debug.Log("オーバライドしろ");
+    }
+    public virtual void WakeUp()
     {
         Debug.Log("オーバライドしろ");
     }

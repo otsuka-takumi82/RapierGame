@@ -18,7 +18,7 @@ public class StayAI : MonoBehaviour
     {
         _enemy = GetComponent<Enemy>();
         _chase = GetComponent<ChaseAI>();
-        _targetTransform = FindFirstObjectByType<Player>().transform;
+        _targetTransform = _enemy._player.transform;
     }
 
     private void LateUpdate()

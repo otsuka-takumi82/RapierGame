@@ -155,6 +155,11 @@ public class DyrahanAI : AttackAIBase
     #endregion
     public override void Death()
     {
-        _eye.SetActive(false);
+        _eye.transform.SetParent(transform, true);
+        _enemy.StateReset();
+    }
+    public override void WakeUp()
+    {
+        //再出現時の処理
     }
 }

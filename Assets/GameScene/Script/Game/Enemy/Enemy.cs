@@ -87,8 +87,9 @@ public class Enemy : MonoBehaviour, IHelthSystem
     public ChaseState _chaseState = ChaseState.None;
     public ActionState _actionState = ActionState.Chase;
     public System.Action _death = default;
+    public System.Action _wakeUp = default;
     UIView _ui;
-    Player _player;
+    public Player _player;
     GameManager _gameManager;
     int _weakPosIndex;
     public bool _isActive; public bool _throw = true;
@@ -98,13 +99,13 @@ public class Enemy : MonoBehaviour, IHelthSystem
     NavMeshAgent _agent;
     private void Awake()
     {
-        _player = FindFirstObjectByType<Player>();
-        _ui = FindFirstObjectByType<UIView>();
-        _anim = GetComponent<Animator>();
-        if(TryGetComponent<NavMeshAgent>(out NavMeshAgent agent))
-        {
-            _agent = agent;
-        }
+        //_player = FindFirstObjectByType<Player>();
+        //_ui = FindFirstObjectByType<UIView>();
+        //_anim = GetComponent<Animator>();
+        //if(TryGetComponent<NavMeshAgent>(out NavMeshAgent agent))
+        //{
+        //    _agent = agent;
+        //}
     }
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -113,13 +114,23 @@ public class Enemy : MonoBehaviour, IHelthSystem
     }
     private void OnEnable()
     {
+        _player = FindFirstObjectByType<Player>();
+        _ui = FindFirstObjectByType<UIView>();
+        _anim = GetComponent<Animator>();
+        if (TryGetComponent<NavMeshAgent>(out NavMeshAgent agent))
+        {
+            _agent = agent;
+        }
         GameManager.Instance._pauseReseum += PauseReseum;
         _death += Death;
+        _wakeUp += WakeUp;
+        _wakeUp.Invoke();
     }
     private void OnDisable()
     {
         _currentHp = _maxHp;
         _death -= Death;
+        _wakeUp -= WakeUp;
         if (GameManager.Instance != null)
             GameManager.Instance._pauseReseum -= PauseReseum;
     }
@@ -165,6 +176,11 @@ public class Enemy : MonoBehaviour, IHelthSystem
     {
         _player._enemyDisabled.Value++;
     }
+    public void WakeUp()
+    {
+        _currentHp = _maxHp;
+        _ui.HP(_enemyHp, _currentHp, _maxHp);
+    }
     public void PauseReseum(bool paused)
     {
         if(paused)
@@ -180,5 +196,11 @@ public class Enemy : MonoBehaviour, IHelthSystem
             _anim.speed = _animSpeedSave;
             _enemyAnim.speed = _animSpeedSave;
         }
+    }
+    public void StateReset()
+    {
+        _attackState = Enemy.AttackState.Attack1;
+        _chaseState = Enemy.ChaseState.None;
+        _actionState = Enemy.ActionState.Chase;
     }
 }
