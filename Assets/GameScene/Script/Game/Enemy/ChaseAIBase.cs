@@ -5,14 +5,14 @@ using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.InputSystem;
 
-public class ChaseAI : MonoBehaviour
+public class ChaseAIBase : MonoBehaviour
 {
     [SerializeField, Header("プレイヤーとの距離")] public float[] _distance;
-    NavMeshAgent _navAgent;
-    Vector3 _agentVelocity;
-    Player _player;
+    [HideInInspector] public NavMeshAgent _navAgent;
+    [HideInInspector] public Vector3 _agentVelocity;
+    [HideInInspector] public Player _player;
     UIView _ui;
-    Enemy _enemy;
+    [HideInInspector]public Enemy _enemy;
     //CancellationTokenSource _cts;
     private void Awake()
     {
@@ -115,29 +115,20 @@ public class ChaseAI : MonoBehaviour
             if (_enemy._chaseState == Enemy.ChaseState.GoAttack && _enemy._actionState == Enemy.ActionState.Chase)
             {
                 //範囲外
-                _enemy._enemyAnim.SetBool("Walk", true);
+                Out();
                 SetAgent(_player.transform.position);
             }
             else if (_enemy._chaseState == Enemy.ChaseState.CanAttack && _enemy._actionState == Enemy.ActionState.Chase)
             {
-                _enemy._enemyAnim.SetBool("Walk", false);
-                if (!_enemy._throw)
-                    _enemy._throw = true;
                 //範囲内   
+                In();
                 DelAgent();
                 GetComponent<AttackAIBase>()?.EnemyAttack().Forget();
             }
             else if (_enemy._chaseState == Enemy.ChaseState.Apart)
             {
-                _enemy._enemyAnim.SetBool("Walk", true);
                 //範囲外（長）
-                if (_enemy._throw && _enemy._actionState == Enemy.ActionState.Chase)
-                {
-                    Debug.Log("throw");
-                    _enemy._attackState = Enemy.AttackState.Attack3;
-                    GetComponent<AttackAIBase>()?.EnemyAttack().Forget();
-                    _enemy._throw = false;
-                }
+                Over();
                 DelAgent();
             }
         }
@@ -206,5 +197,17 @@ public class ChaseAI : MonoBehaviour
                 _navAgent.velocity = _agentVelocity;
             }
         }
+    }
+    public virtual void Out()
+    {
+
+    }
+    public virtual void In()
+    {
+
+    }
+    public virtual void Over()
+    {
+
     }
 }

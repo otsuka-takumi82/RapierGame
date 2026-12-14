@@ -7,19 +7,43 @@ public class AttackAI : AttackAIBase
 {
     public override async UniTask EnemyAttack()
     {
-            //await UniTask.WaitUntil(() => _enemy._isAttack[0], cancellationToken: ct);
-            _attackEvents[0].Invoke();
-            //_enemy._isAttack[1] = true;
-            await UniTask.WaitForSeconds(2f, cancellationToken: _cts.Token);
-            //_enemy._isAttack[1] = false;
+        if(_enemy._chaseState == Enemy.ChaseState.CanAttack)
+        {
+            _enemy._actionState = Enemy.ActionState.isAttack;
+            _enemy.transform.LookAt(_player.transform.position);
+            if (_enemy._attackState == Enemy.AttackState.Attack1)
+            {
+                _attackEvents[0].Invoke();
+                _enemy._attackState = Enemy.AttackState.Attack2;
+            }
+            else if (_enemy._attackState == Enemy.AttackState.Attack2)
+            {
+                _attackEvents[1].Invoke();
+                _enemy._attackState = Enemy.AttackState.Attack1;
+            }
+        }
     }
     public override void Attack()
     {
-        //↓_enemy._isAttack[0]
-        if (true)
-        {
-            //var ct = this.GetCancellationTokenOnDestroy();
-            AttackCol(_cts.Token).Forget();
-        }
+        AttackCol(_cts.Token, 0).Forget();
+    }
+    public void AttackOne()
+    {
+        AttackCol(_cts.Token, 1).Forget();
+    }
+    public void ComboAttack()
+    {
+        _enemy._actionState = Enemy.ActionState.Chase;
+        _enemy._chaseState = Enemy.ChaseState.GoAttack;
+        EnemyAttack().Forget();
+    }
+    public override void WakeUp()
+    {
+        _enemy.TextInName();
+        _enemy.ModifyHelth(0);
+    }
+    public override void Death()
+    {
+        _enemy.StateReset();
     }
 }

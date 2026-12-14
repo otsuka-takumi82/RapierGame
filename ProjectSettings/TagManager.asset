@@ -16,6 +16,8 @@ TagManager:
   - Potion
   - Foggy
   - DyrahanPoints
+  - BossHp
+  - Canvas
   layers:
   - Default
   - TransparentFX

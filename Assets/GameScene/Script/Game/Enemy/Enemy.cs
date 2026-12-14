@@ -3,6 +3,8 @@ using UnityEngine;
 using UnityEngine.UI;
 using UniRx;
 using UnityEngine.AI;
+using Cysharp.Threading.Tasks;
+using System.Threading;
 
 public class Enemy : MonoBehaviour, IHelthSystem
 {
@@ -74,28 +76,32 @@ public class Enemy : MonoBehaviour, IHelthSystem
     }
     #endregion 敵が攻撃時なにするか
     [SerializeField, Header("最大HP")] public float _maxHp;
-    public float _currentHp;
+    [SerializeField, Header("名前")] public string _name;
+    [HideInInspector] public float _currentHp;
     [SerializeField, Header("ダメージ")] public float[] _damage;
     [SerializeField, Header("スピード")] public float[] _speed;
-    public float _currentSpeed;
+    [HideInInspector] public float _currentSpeed;
     [SerializeField, Header("弱点")] public GameObject _weakPoints;
     [SerializeField, Header("弱点場所")] public Transform[] _weakPosition;
     Animator _anim;
-    [SerializeField, Header("敵HP ")] public Image _enemyHp;
+    [SerializeField, Header("敵HP画像 ")] public Image _hpImage;
+    [SerializeField, Header("名札")] public Text _nameText;
+    [SerializeField, Header("敵HPオブジェクト ")] public GameObject _hpObject;
     [SerializeField] public Animator _enemyAnim;
-    public AttackState _attackState = AttackState.Attack1;
-    public ChaseState _chaseState = ChaseState.None;
-    public ActionState _actionState = ActionState.Chase;
-    public System.Action _death = default;
-    public System.Action _wakeUp = default;
+    [SerializeField,Header("攻撃のステート")]public AttackState _attackState = AttackState.Attack1;
+    [SerializeField, Header("距離のステート")] public ChaseState _chaseState = ChaseState.None;
+    [SerializeField, Header("今の動きのステート")] public ActionState _actionState = ActionState.Chase;
+    [HideInInspector]public System.Action _death = default;
+    [HideInInspector] public System.Action _wakeUp = default;
     UIView _ui;
-    public Player _player;
+    [HideInInspector] public Player _player;
     GameManager _gameManager;
     int _weakPosIndex;
-    public bool _isActive; public bool _throw = true;
+     public bool _isActive; 
+    public bool _throw = true;
     [HideInInspector]public bool _isPaused;
     //public bool _isPaused = false;
-    public float _animSpeedSave;
+    [HideInInspector] public float _animSpeedSave;
     NavMeshAgent _agent;
     private void Awake()
     {
@@ -123,14 +129,14 @@ public class Enemy : MonoBehaviour, IHelthSystem
         }
         GameManager.Instance._pauseReseum += PauseReseum;
         _death += Death;
-        _wakeUp += WakeUp;
-        _wakeUp.Invoke();
+        //_wakeUp += WakeUp;
+        //_wakeUp.Invoke();
     }
     private void OnDisable()
     {
         _currentHp = _maxHp;
-        _death -= Death;
-        _wakeUp -= WakeUp;
+        //_death -= Death;
+        //_wakeUp -= WakeUp;
         if (GameManager.Instance != null)
             GameManager.Instance._pauseReseum -= PauseReseum;
     }
@@ -149,7 +155,7 @@ public class Enemy : MonoBehaviour, IHelthSystem
     public void ModifyHelth(float amount, float pile = 1)
     {
         _currentHp = Mathf.Clamp(_currentHp + amount * pile, 0, _maxHp);
-        _ui.HP(_enemyHp, _currentHp, _maxHp);
+        _ui.HP(_hpImage, _currentHp, _maxHp);
         if (_currentHp <= 0)
         {
             //敵倒した処理
@@ -178,8 +184,7 @@ public class Enemy : MonoBehaviour, IHelthSystem
     }
     public void WakeUp()
     {
-        _currentHp = _maxHp;
-        _ui.HP(_enemyHp, _currentHp, _maxHp);
+
     }
     public void PauseReseum(bool paused)
     {
@@ -202,5 +207,9 @@ public class Enemy : MonoBehaviour, IHelthSystem
         _attackState = Enemy.AttackState.Attack1;
         _chaseState = Enemy.ChaseState.None;
         _actionState = Enemy.ActionState.Chase;
+    }
+    public void TextInName()
+    {
+        _nameText.text = _name;
     }
 }

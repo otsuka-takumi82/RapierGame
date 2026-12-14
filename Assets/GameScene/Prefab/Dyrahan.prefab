@@ -39615,7 +39615,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &6497061812859997963
 RectTransform:
   m_ObjectHideFlags: 0
@@ -78185,7 +78185,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 0}
-  m_VersionIndex: 933
+  m_VersionIndex: 951
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []
@@ -116750,7 +116750,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 0}
-  m_VersionIndex: 930
+  m_VersionIndex: 948
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []
@@ -118190,7 +118190,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 0}
-  m_VersionIndex: 3314
+  m_VersionIndex: 3332
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []
@@ -118337,6 +118337,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
   _maxHp: 400
+  _name: "\u30C7\u30E5\u30E9\u30CF\u30F3"
   _currentHp: 400
   _damage:
   - 10
@@ -118350,11 +118351,14 @@ MonoBehaviour:
   - {fileID: 1143415417015537440}
   - {fileID: 5206682243749633101}
   - {fileID: 7214544494314219652}
-  _enemyHp: {fileID: 3835975329104697349}
+  _hpImage: {fileID: 0}
+  _nameText: {fileID: 0}
+  _hpObject: {fileID: 6146124868127596588, guid: 87f2670b468fead4e91927035705a5dc, type: 3}
   _enemyAnim: {fileID: 2861552375372789880}
   _attackState: 1
   _chaseState: 0
   _actionState: 3
+  _player: {fileID: 0}
   _isActive: 0
   _throw: 1
   _isPaused: 0
@@ -118394,7 +118398,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyAI
   _distance:
-  - 10
+  - 5
   - 20
 --- !u!195 &1249120667988808243
 NavMeshAgent:
@@ -119480,7 +119484,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7928902027829534802, guid: 318e429f4792ec4469810fb48fb82ef6, type: 3}
       propertyPath: m_VersionIndex
-      value: 8393
+      value: 8411
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 5697975588803371716, guid: 318e429f4792ec4469810fb48fb82ef6, type: 3}

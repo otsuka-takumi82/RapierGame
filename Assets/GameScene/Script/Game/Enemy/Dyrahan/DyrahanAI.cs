@@ -3,6 +3,7 @@ using System.Threading;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.AI;
+using UnityEngine.UI;
 
 public class DyrahanAI : AttackAIBase
 {
@@ -157,9 +158,27 @@ public class DyrahanAI : AttackAIBase
     {
         _eye.transform.SetParent(transform, true);
         _enemy.StateReset();
+        _enemy._hpObject.SetActive(false);
     }
     public override void WakeUp()
     {
         //再出現時の処理
+        if(_enemy._hpImage == null)
+        {
+            GameObject canvas = GameObject.FindGameObjectWithTag("Canvas");
+            _enemy._hpObject = Instantiate(_enemy._hpObject, canvas.transform);
+            ViewBossHpImage viewBossHp = _enemy._hpObject.GetComponent<ViewBossHpImage>();
+            _enemy._nameText = viewBossHp._bossName;
+            _enemy.TextInName();
+            _enemy._hpImage = viewBossHp._hpImage;
+        }
+        else
+        {
+            if(!_enemy._hpObject.activeSelf)
+            {
+                _enemy._hpObject.gameObject.SetActive(true);
+            }
+        }
+        _enemy.ModifyHelth(0);
     }
 }

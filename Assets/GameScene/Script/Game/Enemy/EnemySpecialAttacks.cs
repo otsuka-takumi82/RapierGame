@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.AI;
 
-public class EnemyAttack : MonoBehaviour
+public class EnemySpecialAttacks : MonoBehaviour
 {
     [SerializeField] public float _power;
     [SerializeField] public float _jump;

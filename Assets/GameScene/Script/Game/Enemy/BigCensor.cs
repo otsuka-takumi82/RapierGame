@@ -23,6 +23,7 @@ public class BigCensor : MonoBehaviour
             _en._isActive = false;
             //_en._isAttack[0] = false;
             _en._chaseState = Enemy.ChaseState.None;
+            _en._enemyAnim.SetBool("Walk", false);
         }
     }
 }

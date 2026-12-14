@@ -7,7 +7,7 @@ public class StayAI : MonoBehaviour
     [SerializeField] private Transform _targetTransform; // 注視＆公転の中心
     [SerializeField] private float sideSpeed = 2f;
     public Enemy _enemy;
-    public ChaseAI _chase;
+    public ChaseAIBase _chase;
     private float _currentAngle;
     private void Awake()
     {
@@ -17,7 +17,7 @@ public class StayAI : MonoBehaviour
     private void OnEnable()
     {
         _enemy = GetComponent<Enemy>();
-        _chase = GetComponent<ChaseAI>();
+        _chase = GetComponent<ChaseAIBase>();
         _targetTransform = _enemy._player.transform;
     }
 

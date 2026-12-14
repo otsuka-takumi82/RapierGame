@@ -7,11 +7,11 @@ public class AttackAIBase : MonoBehaviour
 {
     [SerializeField, Header("攻撃時")] public UnityEvent[] _attackEvents;
     [SerializeField, Header("ダメージ判定")] public GameObject[] _attackCollider;
-    public Player _player;
-    public Animator _anim;
+    [HideInInspector]public Player _player;
+    [HideInInspector] public Animator _anim;
     UIView _ui;
-    public Enemy _enemy;
-    public CancellationTokenSource _cts;
+    [HideInInspector] public Enemy _enemy;
+    [HideInInspector] public CancellationTokenSource _cts;
     /// <summary>
     /// インデックス0は攻撃できるか1は攻撃してるか
     /// </summary>
@@ -28,7 +28,7 @@ public class AttackAIBase : MonoBehaviour
         _player = FindFirstObjectByType<Player>();
         _anim = GetComponent<Animator>();
         _enemy._death += Death;
-        _enemy._wakeUp += WakeUp;
+        WakeUp();
         _cts?.Cancel();
         _cts?.Dispose();
         _cts = new CancellationTokenSource();
