@@ -78185,7 +78185,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 0}
-  m_VersionIndex: 951
+  m_VersionIndex: 963
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []
@@ -116750,7 +116750,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 0}
-  m_VersionIndex: 948
+  m_VersionIndex: 960
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []
@@ -117945,12 +117945,12 @@ GameObject:
   - component: {fileID: 7996958601307048155}
   - component: {fileID: 5674254758825321842}
   - component: {fileID: 8764720813056015195}
-  - component: {fileID: 8007843058060336054}
   - component: {fileID: 1249120667988808243}
   - component: {fileID: 4811775136442672699}
   - component: {fileID: 689924886465146808}
   - component: {fileID: 3007962034426122362}
   - component: {fileID: 5238022023613999554}
+  - component: {fileID: 8908951293139391033}
   m_Layer: 10
   m_Name: Dyrahan
   m_TagString: Enemy
@@ -118190,7 +118190,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 0}
-  m_VersionIndex: 3332
+  m_VersionIndex: 3344
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []
@@ -118385,21 +118385,6 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!114 &8007843058060336054
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8883807898183813857}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 68074e281aaf6a641b169be7b1ae0160, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EnemyAI
-  _distance:
-  - 5
-  - 20
 --- !u!195 &1249120667988808243
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -118743,9 +118728,28 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DyrahanHed
   _dyraHand: {fileID: 7247819646282058837}
-  _power: 15
-  _jump: 5
+  _power: 20
+  _jump: 5.5
   _eye: {fileID: 6790821090699306266}
+--- !u!114 &8908951293139391033
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8883807898183813857}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f052b536690abe24c8fc80173fcfcad5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DyrahanChaseAI
+  _distance:
+  - 6
+  - 20
+  _navAgent: {fileID: 0}
+  _agentVelocity: {x: 0, y: 0, z: 0}
+  _player: {fileID: 0}
+  _enemy: {fileID: 0}
 --- !u!1 &9034607387238619733
 GameObject:
   m_ObjectHideFlags: 0
@@ -119484,7 +119488,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7928902027829534802, guid: 318e429f4792ec4469810fb48fb82ef6, type: 3}
       propertyPath: m_VersionIndex
-      value: 8411
+      value: 8423
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 5697975588803371716, guid: 318e429f4792ec4469810fb48fb82ef6, type: 3}

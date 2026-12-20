@@ -18,6 +18,7 @@ TagManager:
   - DyrahanPoints
   - BossHp
   - Canvas
+  - Parry
   layers:
   - Default
   - TransparentFX

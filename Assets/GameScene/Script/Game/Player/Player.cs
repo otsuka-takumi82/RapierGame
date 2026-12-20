@@ -9,11 +9,12 @@ public class Player : MonoBehaviour,IHelthSystem
     public static Player Instance { get; private set; }
     [SerializeField, Header("無視レイヤー")] public LayerMask _ignoreLayer;
     [SerializeField, Header("射程距離")] public float _rapierDistance;
-    [SerializeField, Header("アイテムの場所")] public Transform[] _itemStock;
+    [SerializeField, Header("アイテムの場所")] public Transform _itemStock;
     //[SerializeField, Header("刺したアイテム")] public GameObject[] _rapidItem;
     [SerializeField, Header("攻撃力")] public float[] _damage;
     [SerializeField, Header("最大HP")] public float _maxHp;
-    public float _currentHp; 
+    public float _currentHp;
+    [SerializeField, Header("防御力")] public float _guardPower;
     [SerializeField, Header("カーソル")] public Image _hpImage;
     /// <summary>
     /// インデックス0は速度、1は一時保存用
@@ -82,6 +83,8 @@ public class Player : MonoBehaviour,IHelthSystem
         {
             _isJump = true;
         }
+        //レイピアガード
+        RapierGuard();
         //レイピア溜め
         RapierCharge();
         //レイピア突き
@@ -96,7 +99,7 @@ public class Player : MonoBehaviour,IHelthSystem
     }
     public void ModifyHelth(float amount, float pile = 1)
     {
-        _currentHp = Mathf.Clamp(_currentHp + amount * pile, 0, _maxHp);
+        _currentHp = Mathf.Clamp(_currentHp + amount * pile * _guardPower, 0, _maxHp);
         _ui.HP(_hpImage, _currentHp, _maxHp);
         if (_currentHp <= 0)
         {
@@ -129,23 +132,62 @@ public class Player : MonoBehaviour,IHelthSystem
     {
         if (Input.GetMouseButtonDown(0))
         {
+            //if(Input.GetMouseButton(1))
+            //{
+            //    _anim.SetBool("Parry", true);
+            //}
             _anim.SetBool("Charge", true);
             _speed[1] = _speed[0];
             _speed[0] *= 0.5f;
             _mouseSpeed[1] = _mouseSpeed[0];
             _mouseSpeed[0] *= 0.5f;
             //アイテム使用
-            _itemStock[2].GetComponentInChildren<ItemBase>()?.ItemUse();
-            if (_itemStock[2].childCount == 0)
-            {
-                if (_itemStock[1].childCount > 0)
-                    ItemMove(_itemStock[1].GetChild(0), _itemStock[1 + 1]);
-                if (_itemStock[0].childCount > 0)
-                    ItemMove(_itemStock[0].GetChild(0), _itemStock[0 + 1]);
-            }
-            
+            //_itemStock.GetComponentInChildren<ItemBase>()?.ItemUse();
+            //_itemStock[2].GetComponentInChildren<ItemBase>()?.ItemUse();
+            //if (_itemStock[2].childCount == 0)
+            //{
+            //    if (_itemStock[1].childCount > 0)
+            //        ItemMove(_itemStock[1].GetChild(0), _itemStock[1 + 1]);
+            //    if (_itemStock[0].childCount > 0)
+            //        ItemMove(_itemStock[0].GetChild(0), _itemStock[0 + 1]);
+            //}
+
         }
         RapierDistance();
+    }
+    public void ChargeMax()
+    {
+        _anim.SetBool("ChargeMax",true);
+    }
+    public void ChargeMin()
+    {
+        _anim.SetBool("ChargeMax",false);
+    }
+    public void RapierGuard()
+    {
+            if (Input.GetMouseButtonDown(1))
+            {
+                if (!Input.GetMouseButtonDown(0))
+                {
+                    _anim.SetBool("Guard", true);
+                    _guardPower = 0.5f;
+                //_speed[1] = _speed[0];
+                //_speed[0] *= 0.5f;
+                //_mouseSpeed[1] = _mouseSpeed[0];
+                //_mouseSpeed[0] *= 0.5f;
+                //アイテム使用
+                _itemStock.GetComponentInChildren<ItemBase>()?.ItemUse();
+
+                }
+            }
+            else if (Input.GetMouseButtonUp(1))
+            {
+                _anim.SetBool("Guard", false);
+                _guardPower = 1;
+                _speed[0] = _speed[1];
+                _mouseSpeed[0] = _mouseSpeed[1];
+            }
+        //RapierDistance();
     }
     public void RapierRapid()
     {
@@ -154,7 +196,7 @@ public class Player : MonoBehaviour,IHelthSystem
             _anim.SetBool("Charge", false);
             _speed[0] = _speed[1];
             _mouseSpeed[0] = _mouseSpeed[1];
-            if (_itemStock[2].GetComponentInChildren<ItemBase>() is IRapid rapid)
+            if (_itemStock.GetComponentInChildren<ItemBase>() is IRapid rapid)
             {
                 rapid.RapidAction(_camera.transform.forward);
             }
@@ -184,17 +226,24 @@ public class Player : MonoBehaviour,IHelthSystem
             }
             else if (hit.collider.gameObject.CompareTag("Item"))
             {
-                for(int i = 0; i < _itemStock.Length; i++)
+                if(_itemStock.childCount <= 0)
                 {
-                    if (_itemStock[i].childCount == 0)
-                    {
-                        hit.collider.isTrigger = true;
-                        hit.collider.gameObject.GetComponent<Rigidbody>().isKinematic = true;
-                        hit.collider.gameObject.layer = _layer;
-                        ItemMove(hit.collider.transform, _itemStock[i]);
-                        break;
-                    }
+                    hit.collider.isTrigger = true;
+                    hit.collider.gameObject.GetComponent<Rigidbody>().isKinematic = true;
+                    hit.collider.gameObject.layer = _layer;
+                    ItemMove(hit.collider.transform, _itemStock);
                 }
+                //for (int i = 0; i < _itemStock.Length; i++)
+                //{
+                //    if (_itemStock[i].childCount == 0)
+                //    {
+                //        hit.collider.isTrigger = true;
+                //        hit.collider.gameObject.GetComponent<Rigidbody>().isKinematic = true;
+                //        hit.collider.gameObject.layer = _layer;
+                //        ItemMove(hit.collider.transform, _itemStock[i]);
+                //        break;
+                //    }
+                //}
             }
             else if(hit.collider.gameObject.CompareTag("Eye"))
             {

@@ -6,6 +6,7 @@ using Cysharp.Threading.Tasks;
 public class AttackAIBase : MonoBehaviour
 {
     [SerializeField, Header("攻撃時")] public UnityEvent[] _attackEvents;
+    [SerializeField, Header("ノックバック時の処理")] public UnityEvent _knockBackEvents;
     [SerializeField, Header("ダメージ判定")] public GameObject[] _attackCollider;
     [HideInInspector]public Player _player;
     [HideInInspector] public Animator _anim;
@@ -76,6 +77,14 @@ public class AttackAIBase : MonoBehaviour
         Debug.Log("オーバライドしろ");
     }
     public virtual void WakeUp()
+    {
+        Debug.Log("オーバライドしろ");
+    }
+    public virtual void KnockBackEnter()
+    {
+        Debug.Log("オーバライドしろ");
+    }
+    public virtual void KnockBackExit()
     {
         Debug.Log("オーバライドしろ");
     }
