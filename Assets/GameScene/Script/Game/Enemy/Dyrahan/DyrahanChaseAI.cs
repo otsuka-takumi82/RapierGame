@@ -23,21 +23,4 @@ public class DyrahanChaseAI : ChaseAIBase
             _enemy._throw = false;
         }
     }
-    public override void DownTime()
-    {
-        if (_enemy._actionState == Enemy.ActionState.Down)
-        {
-            if (_knockBackTime < _knockBackTimeMax && !_enemy._isPaused)
-            {
-                _knockBackTime += Time.deltaTime;
-            }
-            else if(_knockBackTime >= _knockBackTimeMax)
-            {
-                Debug.Log("ku.kuru");
-                GetComponent<AttackAIBase>()?.KnockBackExit();
-                _enemy.StateReset();
-                _knockBackTime = 0;
-            }
-        }
-    }
 }

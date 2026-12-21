@@ -194,7 +194,6 @@ public class DyrahanAI : AttackAIBase
     }
     public override void KnockBackExit()
     {
-        Debug.Log("復帰");
         _anim.SetBool("KnockBack", false);
         _enemy._enemyAnim.SetBool("KnockBack", false);
         _enemy._actionState = Enemy.ActionState.Chase;

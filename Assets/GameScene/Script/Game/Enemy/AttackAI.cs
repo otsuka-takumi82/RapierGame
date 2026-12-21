@@ -48,10 +48,10 @@ public class AttackAI : AttackAIBase
     }
     public override void KnockBackEnter()
     {
-        _anim.SetBool("KnockBack",true);
-        _enemy._enemyAnim.SetBool("KnockBack",true);
+        _anim.SetBool("KnockBack", true);
+        _enemy._enemyAnim.SetBool("KnockBack", true);
         _enemy._actionState = Enemy.ActionState.Down;
-        _enemy._chaseState = Enemy.ChaseState.None;
+
     }
     public override void KnockBackExit()
     {
