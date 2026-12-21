@@ -22,7 +22,7 @@ public class BigCensor : MonoBehaviour
             Debug.Log("hanareta");
             _en._isActive = false;
             //_en._isAttack[0] = false;
-            _en._chaseState = Enemy.ChaseState.None;
+            _en._distanceState = Enemy.DistanceState.None;
             _en._enemyAnim.SetBool("Walk", false);
         }
     }

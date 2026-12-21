@@ -30,7 +30,7 @@ public class StayAI : MonoBehaviour
             transform.rotation = Quaternion.Slerp(transform.rotation, targetPos, 0.01f);
             //transform.LookAt(_targetTransform);
             transform.localPosition += Vector3.right * sideSpeed * Time.deltaTime;
-            if(_enemy._chaseState == Enemy.ChaseState.Apart)
+            if(_enemy._distanceState == Enemy.DistanceState.Apart)
             {
                 DyrahanAI dy = default;
                 if(dy = GetComponent<DyrahanAI>())

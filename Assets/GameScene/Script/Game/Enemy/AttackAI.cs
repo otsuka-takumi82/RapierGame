@@ -7,7 +7,7 @@ public class AttackAI : AttackAIBase
 {
     public override async UniTask EnemyAttack()
     {
-        if(_enemy._chaseState == Enemy.ChaseState.CanAttack)
+        if(_enemy._distanceState == Enemy.DistanceState.CanAttack)
         {
             _enemy._actionState = Enemy.ActionState.isAttack;
             _enemy.transform.LookAt(_player.transform.position);
@@ -34,7 +34,7 @@ public class AttackAI : AttackAIBase
     public void ComboAttack()
     {
         _enemy._actionState = Enemy.ActionState.Chase;
-        _enemy._chaseState = Enemy.ChaseState.GoAttack;
+        _enemy._distanceState = Enemy.DistanceState.GoAttack;
         EnemyAttack().Forget();
     }
     public override void WakeUp()
@@ -58,7 +58,7 @@ public class AttackAI : AttackAIBase
         _anim.SetBool("KnockBack", false);
         _enemy._enemyAnim.SetBool("KnockBack", false);
         _enemy._actionState = Enemy.ActionState.Chase;
-        _enemy._chaseState = Enemy.ChaseState.GoAttack;
+        _enemy._distanceState = Enemy.DistanceState.GoAttack;
     }
     public void Parry()
     {

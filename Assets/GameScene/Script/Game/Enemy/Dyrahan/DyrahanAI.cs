@@ -62,19 +62,11 @@ public class DyrahanAI : AttackAIBase
                 _attackEvents[6].Invoke();
                 _enemy._attackState = Enemy.AttackState.Stay;
             }
-            //await UniTask.WaitForSeconds(waitNum, cancellationToken: _cts.Token);
-            //_enemy._actionState = Enemy.ActionState.Chase;
-            //_enemy._chaseState = Enemy.ChaseState.GoAttack;
-            //EnemyAttack().Forget();
         }
         else if (_enemy._attackState == Enemy.AttackState.Attack3)
         {
             //投げ
             _attackEvents[3].Invoke();
-            //await UniTask.WaitForSeconds(3, cancellationToken: _cts.Token);
-            //_enemy._actionState = Enemy.ActionState.Chase;
-            //_enemy._chaseState = Enemy.ChaseState.GoAttack;
-            //_enemy._attackState = Enemy.AttackState.Attack1;
         }
         else if (_enemy._attackState == Enemy.AttackState.Stay)
         {
@@ -82,17 +74,6 @@ public class DyrahanAI : AttackAIBase
             _enemy._enemyAnim.SetBool("Stay", true);
             _anim.SetBool("Stay", true);
             _sty.enabled = true;
-            //await UniTask.WaitForSeconds(3, cancellationToken: _cts.Token);
-            //if (TryGetComponent(out NavMeshAgent agent))
-            //{
-            //    if (agent.enabled == false)
-            //        agent.enabled = true;
-            //}
-            //_enemy._actionState = Enemy.ActionState.Chase;
-            //_enemy._chaseState = Enemy.ChaseState.GoAttack;
-            //_sty.enabled = false;
-            //_enemy._attackState = Enemy.AttackState.Attack1;
-            //_enemy._enemyAnim.SetBool("Stay", false);
         }
     }
     //アニメーションで呼ばれる攻撃のメソッド
@@ -134,13 +115,13 @@ public class DyrahanAI : AttackAIBase
     public void ComboAttack()
     {
         _enemy._actionState = Enemy.ActionState.Chase;
-        _enemy._chaseState = Enemy.ChaseState.GoAttack;
+        _enemy._distanceState = Enemy.DistanceState.GoAttack;
         EnemyAttack().Forget();
     }
     public void ComboThrow()
     {
         _enemy._actionState = Enemy.ActionState.Chase;
-        _enemy._chaseState = Enemy.ChaseState.GoAttack;
+        _enemy._distanceState = Enemy.DistanceState.GoAttack;
         _enemy._attackState = Enemy.AttackState.Attack1;
     }
     public void ComboStay()
@@ -151,9 +132,9 @@ public class DyrahanAI : AttackAIBase
                 agent.enabled = true;
         }
         _enemy._actionState = Enemy.ActionState.Chase;
-        _enemy._chaseState = Enemy.ChaseState.GoAttack;
+        _enemy._distanceState = Enemy.DistanceState.GoAttack;
         _sty.enabled = false;
-        _enemy._attackState = Enemy.AttackState.Attack1;
+        RandomAttack();
         _enemy._enemyAnim.SetBool("Stay", false);
         _anim.SetBool("Stay", false);
     }
@@ -196,11 +177,46 @@ public class DyrahanAI : AttackAIBase
     {
         _anim.SetBool("KnockBack", false);
         _enemy._enemyAnim.SetBool("KnockBack", false);
-        _enemy._actionState = Enemy.ActionState.Chase;
-        _enemy._chaseState = Enemy.ChaseState.GoAttack;
+        _enemy.StateReset();
+        RandomAttack();
     }
     public void Parry()
     {
         ParryCol(_cts.Token).Forget();
+    }
+    public void RandomAttack()
+    {
+        if (_enemy._formState == Enemy.FormState.Nomal)
+        {
+            int num = Random.Range(0, 3);
+            if (num == 0)
+            {
+                _enemy._attackState = Enemy.AttackState.Attack1;
+            }
+            else if (num == 1)
+            {
+                _enemy._attackState = Enemy.AttackState.Attack2;
+            }
+            else if (num == 2)
+            {
+                _enemy._attackState = Enemy.AttackState.Attack4;
+            }
+        }
+        else if(_enemy._formState == Enemy.FormState.TwoForm)
+        {
+            int num = Random.Range(0, 3);
+            if (num == 0)
+            {
+                _enemy._attackState = Enemy.AttackState.Attack1;
+            }
+            else if(num == 1)
+            {
+                _enemy._attackState = Enemy.AttackState.Attack3;
+            }
+            else if (num == 2)
+            {
+                _enemy._attackState = Enemy.AttackState.Round;
+            }
+        }
     }
 }

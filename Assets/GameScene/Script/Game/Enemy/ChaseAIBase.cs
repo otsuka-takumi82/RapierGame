@@ -115,20 +115,20 @@ public class ChaseAIBase : MonoBehaviour
             _enemy._actionState != Enemy.ActionState.None && 
             _enemy._actionState != Enemy.ActionState.Discove)
         {
-            if (_enemy._chaseState == Enemy.ChaseState.GoAttack && _enemy._actionState == Enemy.ActionState.Chase)
+            if (_enemy._distanceState == Enemy.DistanceState.GoAttack && _enemy._actionState == Enemy.ActionState.Chase)
             {
                 //範囲外
                 Out();
                 SetAgent(_player.transform.position);
             }
-            else if (_enemy._chaseState == Enemy.ChaseState.CanAttack && _enemy._actionState == Enemy.ActionState.Chase)
+            else if (_enemy._distanceState == Enemy.DistanceState.CanAttack && _enemy._actionState == Enemy.ActionState.Chase)
             {
                 //範囲内   
                 In();
                 DelAgent();
                 GetComponent<AttackAIBase>()?.EnemyAttack().Forget();
             }
-            else if (_enemy._chaseState == Enemy.ChaseState.Apart)
+            else if (_enemy._distanceState == Enemy.DistanceState.Apart)
             {
                 //範囲外（長）
                 Over();
@@ -154,19 +154,19 @@ public class ChaseAIBase : MonoBehaviour
         float distance = (_player.transform.position - transform.position).magnitude;
         if (distance >= _distance[1])
         {
-            _enemy._chaseState = Enemy.ChaseState.Apart;
+            _enemy._distanceState = Enemy.DistanceState.Apart;
             NavMove();
         }
         else if (distance >= _distance[0])
         {
             //攻撃範囲外
-            _enemy._chaseState = Enemy.ChaseState.GoAttack;
+            _enemy._distanceState = Enemy.DistanceState.GoAttack;
             NavMove();
         }
         else if(distance < _distance[0])
         {
             //攻撃範囲内
-            _enemy._chaseState = Enemy.ChaseState.CanAttack;
+            _enemy._distanceState = Enemy.DistanceState.CanAttack;
             NavMove();
         }
         
@@ -224,7 +224,6 @@ public class ChaseAIBase : MonoBehaviour
             else if (_knockBackTime >= _knockBackTimeMax)
             {
                 GetComponent<AttackAIBase>()?.KnockBackExit();
-                _enemy.StateReset();
                 _knockBackTime = 0;
             }
         }

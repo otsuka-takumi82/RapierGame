@@ -9,6 +9,7 @@ using System.Threading;
 public class Enemy : MonoBehaviour, IHelthSystem
 {
     #region
+    /// <summary>攻撃の種類 </summary>
     public enum AttackState
     {
         None,
@@ -21,58 +22,41 @@ public class Enemy : MonoBehaviour, IHelthSystem
     　　Rush,
       Round
     }
-    public enum ChaseState
+    /// <summary>距離のState </summary>
+    public enum DistanceState
     {
-        /// <summary>
-        /// 発見：✕　無
-        /// </summary>
+        /// <summary>発見：✕　無</summary>
         None,
-        /// <summary>
-        /// 発見：✕　探している
-        /// </summary>
+        /// <summary>発見：✕　探している</summary>
         Exproer,
-        /// <summary>
-        /// 発見：◯　見つかってるけど離れてる
-        /// </summary>
+        /// <summary> 発見：◯　見つかってるけど離れてる</summary>
         Apart,
-        /// <summary>
-        /// 発見：◯　攻撃するために近づく
-        /// </summary>
+        /// <summary>発見：◯　攻撃するために近づく </summary>
         GoAttack,
-        /// <summary>
-        /// 発見：◯　見つかって攻撃できる
-        /// </summary>
+        /// <summary>発見：◯　見つかって攻撃できる</summary>
         CanAttack,
-        /// <summary>
-        /// 発見：◯　攻撃している
-        /// </summary>
+        /// <summary> 発見：◯　攻撃している </summary>
         DoAttack,
-        /// <summary>
-        /// 発見：◯　攻撃している
-        /// </summary>
+        /// <summary>発見：◯　攻撃している</summary>
     }
+    /// <summary>何をしてるか</summary>
     public enum ActionState
     {
-        /// <summary>
-        /// 発見：✕　無
-        /// </summary>
+        /// <summary>発見：✕　無</summary>
         None,
-        /// <summary>
-        /// 発見：✕　探している
-        /// </summary>
+        /// <summary>発見：✕　探している</summary>
         Discove,
-        /// <summary>
-        /// 発見：◯　ダウンしている
-        /// </summary>
+        /// <summary>発見：◯　ダウンしている </summary>
         Down,
-        /// <summary>
-        /// 発見：◯　追跡している
-        /// </summary>
+        /// <summary>発見：◯　追跡している</summary>
         Chase,
-        /// <summary>
-        /// 発見：◯　攻撃している
-        /// </summary>
+        /// <summary>発見：◯　攻撃している</summary>
         isAttack,
+    }
+    public enum FormState
+    {
+        Nomal,
+        TwoForm
     }
     #endregion 敵が攻撃時なにするか
     [SerializeField, Header("最大HP")] public float _maxHp;
@@ -89,8 +73,9 @@ public class Enemy : MonoBehaviour, IHelthSystem
     [SerializeField, Header("敵HPオブジェクト ")] public GameObject _hpObject;
     [SerializeField] public Animator _enemyAnim;
     [SerializeField,Header("攻撃のステート")]public AttackState _attackState = AttackState.Attack1;
-    [SerializeField, Header("距離のステート")] public ChaseState _chaseState = ChaseState.None;
+    [SerializeField, Header("距離のステート")] public DistanceState _distanceState = DistanceState.None;
     [SerializeField, Header("今の動きのステート")] public ActionState _actionState = ActionState.Chase;
+    [SerializeField, Header("形態のステート")] public FormState _formState = FormState.Nomal;
     [HideInInspector]public System.Action _death = default;
     [HideInInspector] public System.Action _wakeUp = default;
     UIView _ui;
@@ -157,6 +142,11 @@ public class Enemy : MonoBehaviour, IHelthSystem
     {
         _currentHp = Mathf.Clamp(_currentHp + amount * pile, 0, _maxHp);
         _ui.HP(_hpImage, _currentHp, _maxHp);
+        if (_currentHp <= _maxHp / 2 && _formState != FormState.TwoForm)
+        {
+            //HP半分以下の処理
+            _formState = FormState.TwoForm;
+        }
         if (_currentHp <= 0)
         {
             //敵倒した処理
@@ -206,7 +196,7 @@ public class Enemy : MonoBehaviour, IHelthSystem
     public void StateReset()
     {
         _attackState = Enemy.AttackState.Attack1;
-        _chaseState = Enemy.ChaseState.None;
+        _distanceState = Enemy.DistanceState.None;
         _actionState = Enemy.ActionState.Chase;
     }
     public void TextInName()
