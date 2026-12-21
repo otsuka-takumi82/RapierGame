@@ -8,6 +8,7 @@ public class AttackAIBase : MonoBehaviour
     [SerializeField, Header("攻撃時")] public UnityEvent[] _attackEvents;
     [SerializeField, Header("ノックバック時の処理")] public UnityEvent _knockBackEvents;
     [SerializeField, Header("ダメージ判定")] public GameObject[] _attackCollider;
+    [SerializeField, Header("パリィ可能判定")] public GameObject _parryCollider;
     [HideInInspector]public Player _player;
     [HideInInspector] public Animator _anim;
     UIView _ui;
@@ -61,6 +62,12 @@ public class AttackAIBase : MonoBehaviour
         _attackCollider[num].SetActive(true);
         await UniTask.WaitForFixedUpdate(ct);
         _attackCollider[num].SetActive(false);
+    }
+    public virtual async UniTask ParryCol(CancellationToken ct)
+    {
+        _parryCollider.SetActive(true);
+        await UniTask.WaitForFixedUpdate(ct);
+        _parryCollider.SetActive(false);
     }
     //攻撃の頻度
     public virtual async UniTask EnemyAttack()

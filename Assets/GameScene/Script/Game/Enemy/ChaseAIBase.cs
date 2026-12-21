@@ -11,6 +11,8 @@ public class ChaseAIBase : MonoBehaviour
     [HideInInspector] public NavMeshAgent _navAgent;
     [HideInInspector] public Vector3 _agentVelocity;
     [HideInInspector] public Player _player;
+    [SerializeField]public float _knockBackTimeMax;
+    public float _knockBackTime;
     UIView _ui;
     [HideInInspector]public Enemy _enemy;
     //CancellationTokenSource _cts;
@@ -34,6 +36,7 @@ public class ChaseAIBase : MonoBehaviour
     {
         if (_enemy._isActive)
         {
+            DownTime();
             StateChage();
         }
         else
@@ -207,6 +210,10 @@ public class ChaseAIBase : MonoBehaviour
 
     }
     public virtual void Over()
+    {
+
+    }
+    public virtual void DownTime()
     {
 
     }

@@ -60,4 +60,8 @@ public class AttackAI : AttackAIBase
         _enemy._actionState = Enemy.ActionState.Chase;
         _enemy._chaseState = Enemy.ChaseState.GoAttack;
     }
+    public void Parry()
+    {
+        ParryCol(_cts.Token).Forget();
+    }
 }

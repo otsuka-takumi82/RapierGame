@@ -97,7 +97,8 @@ public class Enemy : MonoBehaviour, IHelthSystem
     [HideInInspector] public Player _player;
     GameManager _gameManager;
     int _weakPosIndex;
-     public bool _isActive; 
+     public bool _isActive;
+    public bool _downReturn;
     public bool _throw = true;
     [HideInInspector]public bool _isPaused;
     //public bool _isPaused = false;

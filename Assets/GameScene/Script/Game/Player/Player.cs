@@ -224,6 +224,12 @@ public class Player : MonoBehaviour,IHelthSystem
                 em?.WeakPointsDestroy();
                 em._isActive=true;
             }
+            else if (hit.collider.gameObject.CompareTag("SuperWeakPoints"))
+            {
+                Enemy em = hit.collider.GetComponentInParent<Enemy>();
+                em?.ModifyHelth(-_damage[0], 4f);
+                em._isActive=true;
+            }
             else if (hit.collider.gameObject.CompareTag("Item"))
             {
                 if(_itemStock.childCount <= 0)
@@ -276,6 +282,10 @@ public class Player : MonoBehaviour,IHelthSystem
             else if (hit.collider.gameObject.CompareTag("WeakPoints"))
             {
                 _cousle.color = Color.red;
+            }
+            else if (hit.collider.gameObject.CompareTag("SuperWeakPoints"))
+            {
+                _cousle.color = Color.crimson;
             }
         }
         else

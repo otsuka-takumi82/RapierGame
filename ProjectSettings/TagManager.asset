@@ -19,6 +19,7 @@ TagManager:
   - BossHp
   - Canvas
   - Parry
+  - SuperWeakPoints
   layers:
   - Default
   - TransparentFX

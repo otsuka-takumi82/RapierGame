@@ -19,11 +19,6 @@ public class AttackColliderEnemy : MonoBehaviour
     }
     private void OnTriggerEnter(Collider other)
     {
-        if (other.gameObject.CompareTag("Parry"))
-        {
-            Debug.Log("Parry");
-            _ai.KnockBackEnter();
-        }
         if (other.gameObject.CompareTag("PlayerTag"))
         {
             other.GetComponent<Player>()?.ModifyHelth(-_enemy._damage[0], 1);

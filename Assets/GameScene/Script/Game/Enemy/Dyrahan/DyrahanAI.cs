@@ -9,6 +9,10 @@ public class DyrahanAI : AttackAIBase
 {
     [SerializeField]StayAI _sty;
     [SerializeField]GameObject _eye;
+    bool _returnState;
+    private void Awake()
+    {
+    }
     //攻撃の頻度
     public override async UniTask EnemyAttack()
     {
@@ -180,5 +184,24 @@ public class DyrahanAI : AttackAIBase
             }
         }
         _enemy.ModifyHelth(0);
+    }
+    public override void KnockBackEnter()
+    {
+        _anim.SetBool("KnockBack", true);
+        _enemy._enemyAnim.SetBool("KnockBack", true);
+        _enemy._actionState = Enemy.ActionState.Down;
+
+    }
+    public override void KnockBackExit()
+    {
+        Debug.Log("復帰");
+        _anim.SetBool("KnockBack", false);
+        _enemy._enemyAnim.SetBool("KnockBack", false);
+        _enemy._actionState = Enemy.ActionState.Chase;
+        _enemy._chaseState = Enemy.ChaseState.GoAttack;
+    }
+    public void Parry()
+    {
+        ParryCol(_cts.Token).Forget();
     }
 }
