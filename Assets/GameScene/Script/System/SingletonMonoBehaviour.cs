@@ -2,12 +2,11 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-
 public abstract class SingletonMonoBehaviour<T> : MonoBehaviour where T : MonoBehaviour
 {
     protected abstract bool dontDestroyOnLoad { get; }
 
-    private static T instance;
+    private static T instance; 
     public static T Instance
     {
         get
@@ -35,6 +34,13 @@ public abstract class SingletonMonoBehaviour<T> : MonoBehaviour where T : MonoBe
         if (dontDestroyOnLoad)
         {
             DontDestroyOnLoad(this.gameObject);
+        }
+    }
+    protected virtual void OnDestroy()
+    {
+        if (instance == this)
+        {
+            instance = null;
         }
     }
 }

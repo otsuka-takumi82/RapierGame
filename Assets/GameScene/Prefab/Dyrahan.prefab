@@ -39927,6 +39927,104 @@ TrailRenderer:
   m_Autodestruct: 0
   m_Emitting: 1
   m_ApplyActiveColorSpace: 1
+--- !u!1 &2750782627018602065
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4483527218406577415}
+  - component: {fileID: 6554423513003812996}
+  - component: {fileID: 3156575242312106854}
+  - component: {fileID: 2136119504756081959}
+  m_Layer: 0
+  m_Name: ParryCollider
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!4 &4483527218406577415
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2750782627018602065}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.01701719, y: -0.01715596, z: -0.7040266, w: 0.7097625}
+  m_LocalPosition: {x: -0.01, y: 0.9, z: 0.21}
+  m_LocalScale: {x: 0.41964874, y: 0.4196488, z: 0.4196489}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2658734675691030335}
+  m_LocalEulerAnglesHint: {x: 0, y: -2.769, z: -89.535}
+--- !u!54 &6554423513003812996
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2750782627018602065}
+  serializedVersion: 5
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 1
+  m_IsKinematic: 1
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 0
+--- !u!136 &3156575242312106854
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2750782627018602065}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 1.06
+  m_Height: 5.79
+  m_Direction: 1
+  m_Center: {x: 0.42407942, y: -0.059999943, z: -7.389364e-10}
+--- !u!114 &2136119504756081959
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2750782627018602065}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4687fbba1a236584f96c51b6d74c58bb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ParryCollider
+  _enemy: {fileID: 5674254758825321842}
+  _ai: {fileID: 4811775136442672699}
 --- !u!1 &2802579953742806812
 GameObject:
   m_ObjectHideFlags: 0
@@ -78185,7 +78283,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 0}
-  m_VersionIndex: 963
+  m_VersionIndex: 996
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []
@@ -116750,7 +116848,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 0}
-  m_VersionIndex: 960
+  m_VersionIndex: 993
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []
@@ -118190,7 +118288,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 0}
-  m_VersionIndex: 3344
+  m_VersionIndex: 3377
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []
@@ -118356,10 +118454,12 @@ MonoBehaviour:
   _hpObject: {fileID: 6146124868127596588, guid: 87f2670b468fead4e91927035705a5dc, type: 3}
   _enemyAnim: {fileID: 2861552375372789880}
   _attackState: 1
-  _chaseState: 0
+  _distanceState: 0
   _actionState: 3
+  _formState: 0
   _player: {fileID: 0}
   _isActive: 0
+  _downReturn: 0
   _throw: 1
   _isPaused: 0
   _animSpeedSave: 0
@@ -118674,12 +118774,16 @@ MonoBehaviour:
           m_StringArgument: VerAttack
           m_BoolArgument: 0
         m_CallState: 2
+  _knockBackEvents:
+    m_PersistentCalls:
+      m_Calls: []
   _attackCollider:
   - {fileID: 8075591143899308560}
   - {fileID: 9199762358238244436}
   - {fileID: 7654240421633254858}
   - {fileID: 6929435159111779659}
   - {fileID: 4543030461813795175}
+  _parryCollider: {fileID: 2750782627018602065}
   _player: {fileID: 0}
   _anim: {fileID: 0}
   _enemy: {fileID: 0}
@@ -118749,6 +118853,8 @@ MonoBehaviour:
   _navAgent: {fileID: 0}
   _agentVelocity: {x: 0, y: 0, z: 0}
   _player: {fileID: 0}
+  _knockBackTimeMax: 1.5
+  _knockBackTime: 0
   _enemy: {fileID: 0}
 --- !u!1 &9034607387238619733
 GameObject:
@@ -119146,18 +119252,21 @@ PrefabInstance:
       addedObject: {fileID: 7214544494314219652}
     - targetCorrespondingSourceObject: {fileID: 1363430800198003926, guid: 23f907c94ad92894495c02b43a563c6f, type: 3}
       insertIndex: 4
-      addedObject: {fileID: 8522440276064866626}
+      addedObject: {fileID: 4483527218406577415}
     - targetCorrespondingSourceObject: {fileID: 1363430800198003926, guid: 23f907c94ad92894495c02b43a563c6f, type: 3}
       insertIndex: 5
-      addedObject: {fileID: 8340799971162778511}
+      addedObject: {fileID: 8522440276064866626}
     - targetCorrespondingSourceObject: {fileID: 1363430800198003926, guid: 23f907c94ad92894495c02b43a563c6f, type: 3}
       insertIndex: 6
-      addedObject: {fileID: 2139313807102237633}
+      addedObject: {fileID: 8340799971162778511}
     - targetCorrespondingSourceObject: {fileID: 1363430800198003926, guid: 23f907c94ad92894495c02b43a563c6f, type: 3}
       insertIndex: 7
-      addedObject: {fileID: 4863865456410670805}
+      addedObject: {fileID: 2139313807102237633}
     - targetCorrespondingSourceObject: {fileID: 1363430800198003926, guid: 23f907c94ad92894495c02b43a563c6f, type: 3}
       insertIndex: 8
+      addedObject: {fileID: 4863865456410670805}
+    - targetCorrespondingSourceObject: {fileID: 1363430800198003926, guid: 23f907c94ad92894495c02b43a563c6f, type: 3}
+      insertIndex: 9
       addedObject: {fileID: 7763856221604066738}
     - targetCorrespondingSourceObject: {fileID: 2725700992388669687, guid: 23f907c94ad92894495c02b43a563c6f, type: 3}
       insertIndex: -1
@@ -119488,7 +119597,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7928902027829534802, guid: 318e429f4792ec4469810fb48fb82ef6, type: 3}
       propertyPath: m_VersionIndex
-      value: 8423
+      value: 8456
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 5697975588803371716, guid: 318e429f4792ec4469810fb48fb82ef6, type: 3}

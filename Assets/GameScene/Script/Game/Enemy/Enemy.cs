@@ -107,7 +107,9 @@ public class Enemy : MonoBehaviour, IHelthSystem
     private void OnEnable()
     {
         _player = FindFirstObjectByType<Player>();
-        _ui = FindFirstObjectByType<UIView>();
+        if(_ui ==null)
+            _ui = FindFirstObjectByType<UIView>();
+
         _anim = GetComponent<Animator>();
         if (TryGetComponent<NavMeshAgent>(out NavMeshAgent agent))
         {
@@ -141,7 +143,15 @@ public class Enemy : MonoBehaviour, IHelthSystem
     public void ModifyHelth(float amount, float pile = 1)
     {
         _currentHp = Mathf.Clamp(_currentHp + amount * pile, 0, _maxHp);
-        _ui.HP(_hpImage, _currentHp, _maxHp);
+        if(_ui != null)
+        {
+            _ui.HP(_hpImage, _currentHp, _maxHp);
+        }
+        else
+        {
+            _ui = FindFirstObjectByType<UIView>();
+            _ui.HP(_hpImage, _currentHp, _maxHp);
+        }
         if (_currentHp <= _maxHp / 2 && _formState != FormState.TwoForm)
         {
             //HP半分以下の処理
