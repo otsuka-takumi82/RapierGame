@@ -31,6 +31,7 @@ public class Player : MonoBehaviour,IHelthSystem
     float _forwardSpeed;
     public float _isGrounded;
     CharacterController _characterController;
+    ResultUIControler _resultUI;
     Rigidbody _rb;
     Animator _anim;
     UIView _ui;
@@ -39,6 +40,7 @@ public class Player : MonoBehaviour,IHelthSystem
     int _layer;
     private void Awake()
     {
+        _resultUI = FindFirstObjectByType<ResultUIControler>();
         _layer = LayerMask.NameToLayer("Ignore Raycast");
         _ui = FindFirstObjectByType<UIView>();
         _anim = GetComponent<Animator>();
@@ -103,7 +105,8 @@ public class Player : MonoBehaviour,IHelthSystem
         _ui.HP(_hpImage, _currentHp, _maxHp);
         if (_currentHp <= 0)
         {
-            //敵倒した処理
+            //死んだ
+            _resultUI.ShowGameOver();
             gameObject.SetActive(false);
         }
     }

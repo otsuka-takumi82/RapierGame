@@ -27,4 +27,8 @@ public class GameManager : SingletonMonoBehaviour<GameManager>
             _pauseReseum(_isPaused);
         }
     }
+    public void FoggySpawn()
+    {
+
+    }
 }

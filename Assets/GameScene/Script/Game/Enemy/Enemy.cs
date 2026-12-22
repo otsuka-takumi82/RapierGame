@@ -89,6 +89,7 @@ public class Enemy : MonoBehaviour, IHelthSystem
     //public bool _isPaused = false;
     [HideInInspector] public float _animSpeedSave;
     NavMeshAgent _agent;
+    public ResultUIControler _resultUI;
     private void Awake()
     {
         //_player = FindFirstObjectByType<Player>();
@@ -106,6 +107,7 @@ public class Enemy : MonoBehaviour, IHelthSystem
     }
     private void OnEnable()
     {
+        _resultUI = FindFirstObjectByType<ResultUIControler>();
         _player = FindFirstObjectByType<Player>();
         if(_ui ==null)
             _ui = FindFirstObjectByType<UIView>();
@@ -182,6 +184,10 @@ public class Enemy : MonoBehaviour, IHelthSystem
     public void Death()
     {
         _player._enemyDisabled.Value++;
+        if(NomalRoomManager.Instance.TrySpawnFoggy(_player._enemyDisabled.Value))
+        {
+            NomalRoomManager.Instance.SpawnFoggy();
+        }
     }
     public void WakeUp()
     {
