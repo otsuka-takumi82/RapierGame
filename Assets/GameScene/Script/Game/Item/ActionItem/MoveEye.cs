@@ -66,6 +66,7 @@ public class MoveEye : MonoBehaviour
     }
     private void OnDisable()
     {
+        _eyeState = EyeState.InHed;
         if (GameManager.Instance != null)
             GameManager.Instance._pauseReseum -= PauseReseum;
     }

@@ -142,6 +142,7 @@ public class DyrahanAI : AttackAIBase
     public override void Death()
     {
         _enemy._resultUI.ShowGameClear();
+        _player.ActiveFalse();
         _eye.transform.SetParent(transform, true);
         _enemy.StateReset();
         _enemy._hpObject.SetActive(false);

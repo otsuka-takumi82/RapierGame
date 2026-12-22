@@ -46,7 +46,7 @@ public sealed class ResultUIControler : MonoBehaviour
             return;
         }
         TransitionTo(ResultState.Nomal);
-        ApplyActiveState(ResultState.Nomal);
+        ResetActive();
     }
 
     private void ShowResult(ResultState targetState)
@@ -63,6 +63,8 @@ public sealed class ResultUIControler : MonoBehaviour
             return;
         }
 
+        Cursor.lockState = CursorLockMode.Confined;
+        Cursor.visible = true;
         TransitionTo(targetState);
         ApplyActiveState(targetState);
         OnResultShown?.Invoke(targetState);
@@ -89,6 +91,14 @@ public sealed class ResultUIControler : MonoBehaviour
         if (target.activeSelf != isActive)
         {
             target.SetActive(isActive);
+        }
+    }
+    public void ResetActive()
+    {
+        if (CurrentState == ResultState.Nomal)
+        {
+            _gameClearRoot.SetActive(false);
+            _gameOverRoot.SetActive(false);
         }
     }
 

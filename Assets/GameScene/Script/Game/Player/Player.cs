@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using UniRx;
 using Unity.Jobs;
@@ -38,6 +39,7 @@ public class Player : MonoBehaviour,IHelthSystem
     Vector3 _rapierHitPosition;
     bool _isJump;
     int _layer;
+    [HideInInspector] public event Action _death = default;
     private void Awake()
     {
         _resultUI = FindFirstObjectByType<ResultUIControler>();
@@ -55,8 +57,17 @@ public class Player : MonoBehaviour,IHelthSystem
     }
     private void OnEnable()
     {
+        _death += Death;
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
         GameManager.Instance._pauseReseum += PauseReseum;
-        
+        _currentHp = _maxHp;
+        ModifyHelth(0);
+    }
+    private void OnDisable()
+    {
+        _death -= Death; 
+        GameManager.Instance._pauseReseum -= PauseReseum;
     }
     private void OnDestroy()
     {
@@ -106,9 +117,17 @@ public class Player : MonoBehaviour,IHelthSystem
         if (_currentHp <= 0)
         {
             //死んだ
-            _resultUI.ShowGameOver();
-            gameObject.SetActive(false);
+            _death.Invoke();
         }
+    }
+    public void Death()
+    {
+        _resultUI.ShowGameOver();
+        gameObject.SetActive(false);
+    }
+    public void ActiveFalse()
+    {
+        gameObject.SetActive(false);
     }
     public void MouseRotateX()
     {
@@ -135,10 +154,6 @@ public class Player : MonoBehaviour,IHelthSystem
     {
         if (Input.GetMouseButtonDown(0))
         {
-            //if(Input.GetMouseButton(1))
-            //{
-            //    _anim.SetBool("Parry", true);
-            //}
             _anim.SetBool("Charge", true);
             _speed[1] = _speed[0];
             _speed[0] *= 0.5f;

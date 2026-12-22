@@ -11660,7 +11660,43 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 438160190}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 527035098}
+        m_TargetAssemblyTypeName: NomalRoomManager, Assembly-CSharp
+        m_MethodName: PlayerSpawn
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 527035099}
+        m_TargetAssemblyTypeName: ResultUIControler, Assembly-CSharp
+        m_MethodName: HideAll
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 527035098}
+        m_TargetAssemblyTypeName: NomalRoomManager, Assembly-CSharp
+        m_MethodName: GameStartInvoke
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &438160190
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12586,6 +12622,37 @@ Mesh:
       - serializedVersion: 1
         m_IndexStart: 0
         m_IndexCount: 0
+--- !u!1 &465542120
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 465542121}
+  m_Layer: 9
+  m_Name: SpawnPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &465542121
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 465542120}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 0.9983169, z: -0, w: -0.057994783}
+  m_LocalPosition: {x: -3.3, y: 7.1, z: 51.1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &466391819
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -13354,6 +13421,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NomalRoomManager
   _dyrahanFoggy: {fileID: 1496962893}
   _killNeedEnemy: 3
+  _playerSpawn: {fileID: 465542121}
 --- !u!114 &527035099
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -20945,7 +21013,43 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1127368749}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 527035098}
+        m_TargetAssemblyTypeName: NomalRoomManager, Assembly-CSharp
+        m_MethodName: PlayerSpawn
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 527035099}
+        m_TargetAssemblyTypeName: ResultUIControler, Assembly-CSharp
+        m_MethodName: HideAll
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 527035098}
+        m_TargetAssemblyTypeName: NomalRoomManager, Assembly-CSharp
+        m_MethodName: GameStartInvoke
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1127368749
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -24625,7 +24729,7 @@ Transform:
   m_GameObject: {fileID: 1487724498}
   serializedVersion: 2
   m_LocalRotation: {x: -0.70625466, y: -0.000006215688, z: -0.0000062306776, w: 0.70795786}
-  m_LocalPosition: {x: 0.049, y: 0.971, z: -0.022}
+  m_LocalPosition: {x: 0.07, y: 0.99, z: -0.02}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -74050,6 +74154,7 @@ SceneRoots:
   - {fileID: 602021479}
   - {fileID: 330585546}
   - {fileID: 621625998}
+  - {fileID: 465542121}
   - {fileID: 1649255842}
   - {fileID: 3100901}
   - {fileID: 1409127455}

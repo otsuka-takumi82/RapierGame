@@ -76,6 +76,7 @@ public class Enemy : MonoBehaviour, IHelthSystem
     [SerializeField, Header("距離のステート")] public DistanceState _distanceState = DistanceState.None;
     [SerializeField, Header("今の動きのステート")] public ActionState _actionState = ActionState.Chase;
     [SerializeField, Header("形態のステート")] public FormState _formState = FormState.Nomal;
+    Transform _defaultPos;
     [HideInInspector]public System.Action _death = default;
     [HideInInspector] public System.Action _wakeUp = default;
     UIView _ui;
@@ -92,13 +93,7 @@ public class Enemy : MonoBehaviour, IHelthSystem
     public ResultUIControler _resultUI;
     private void Awake()
     {
-        //_player = FindFirstObjectByType<Player>();
-        //_ui = FindFirstObjectByType<UIView>();
-        //_anim = GetComponent<Animator>();
-        //if(TryGetComponent<NavMeshAgent>(out NavMeshAgent agent))
-        //{
-        //    _agent = agent;
-        //}
+        _defaultPos = transform;
     }
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -119,16 +114,18 @@ public class Enemy : MonoBehaviour, IHelthSystem
         }
         GameManager.Instance._pauseReseum += PauseReseum;
         _death += Death;
+        _player._death += PlayerDeath;
         //_wakeUp += WakeUp;
         //_wakeUp.Invoke();
     }
     private void OnDisable()
     {
         _currentHp = _maxHp;
-        //_death -= Death;
         //_wakeUp -= WakeUp;
         if (GameManager.Instance != null)
             GameManager.Instance._pauseReseum -= PauseReseum;
+        _death -= Death;
+        _player._death -= PlayerDeath;
     }
 
     // Update is called once per frame
@@ -183,8 +180,17 @@ public class Enemy : MonoBehaviour, IHelthSystem
     }
     public void Death()
     {
+        transform.position = _defaultPos.position;
         _player._enemyDisabled.Value++;
         if(NomalRoomManager.Instance.TrySpawnFoggy(_player._enemyDisabled.Value))
+        {
+            NomalRoomManager.Instance.SpawnFoggy();
+        }
+    }
+    public void PlayerDeath()
+    {
+        transform.position = _defaultPos.position;
+        if (NomalRoomManager.Instance.TrySpawnFoggy(_player._enemyDisabled.Value))
         {
             NomalRoomManager.Instance.SpawnFoggy();
         }
